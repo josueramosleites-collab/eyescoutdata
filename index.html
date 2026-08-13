@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyescoutdata — Technology Holding</title>
+<meta name="description" content="Eyescoutdata LTDA is a technology holding company building software, games, AI and security products used in more than 130 countries.">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;circle cx='50' cy='50' r='42' fill='none' stroke='%2334d9c3' stroke-width='9'/&gt;&lt;circle cx='50' cy='50' r='16' fill='%2334d9c3'/&gt;&lt;/svg&gt;">
+<style>
+  :root {
+    --bg: #060a12;
+    --bg-soft: #0b1220;
+    --card: #0e1626;
+    --line: rgba(148, 187, 233, 0.14);
+    --text: #e8eef7;
+    --muted: #93a3b8;
+    --accent: #34d9c3;
+    --accent-2: #4aa8ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(6, 10, 18, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .head-in { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.14em; font-size: 15px; text-transform: uppercase; }
+  .brand .eye {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: none;
+  }
+  .brand .eye::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .lang-toggle { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang-toggle button {
+    border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 600;
+    padding: 4px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-toggle button.on { background: var(--accent); color: #05221d; }
+
+  /* hero */
+  .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -20% auto;
+    height: 130%;
+    background:
+      radial-gradient(600px 340px at 22% 30%, rgba(52, 217, 195, 0.13), transparent 70%),
+      radial-gradient(700px 380px at 80% 20%, rgba(74, 168, 255, 0.10), transparent 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; }
+  .kicker {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(52, 217, 195, 0.35); border-radius: 999px;
+    padding: 6px 14px; margin-bottom: 24px;
+  }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; max-width: 780px; }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin-top: 22px; max-width: 640px; font-size: 18px; color: var(--muted); }
+  .hero .stat { margin-top: 34px; display: flex; gap: 36px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 26px; color: var(--text); }
+  .stat span { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .lead { color: var(--muted); max-width: 720px; margin-bottom: 36px; }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .card p { font-size: 14px; color: var(--muted); }
+
+  /* products */
+  .prod { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .prod .card { border-left: 3px solid var(--accent); }
+  .prod .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); }
+  .prod h3 { font-size: 18px; margin: 4px 0 6px; }
+
+  .services {
+    margin-top: 28px; background: linear-gradient(120deg, rgba(52, 217, 195, 0.08), rgba(74, 168, 255, 0.07));
+    border: 1px solid rgba(52, 217, 195, 0.25); border-radius: 14px; padding: 22px 24px;
+  }
+  .services h3 { margin-bottom: 6px; }
+  .services p { color: var(--muted); font-size: 15px; max-width: 780px; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px; }
+  .foot .brand { font-size: 13px; }
+
+  [data-lang] { display: none; }
+  html[data-active="en"] [data-lang="en"] { display: revert; }
+  html[data-active="pt"] [data-lang="pt"] { display: revert; }
+  html[data-active="en"] span[data-lang="en"], html[data-active="pt"] span[data-lang="pt"] { display: inline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <div class="brand"><span class="eye"></span>Eyescoutdata</div>
+    <div class="lang-toggle">
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+      <button id="btn-pt" onclick="setLang('pt')">PT</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker" data-lang="en">Technology Holding</span>
+    <span class="kicker" data-lang="pt">Holding de Tecnologia</span>
+
+    <h1 data-lang="en">Software, games and <span class="grad">artificial intelligence</span> — built under one roof.</h1>
+    <h1 data-lang="pt">Software, jogos e <span class="grad">inteligência artificial</span> — construídos sob o mesmo teto.</h1>
+
+    <p data-lang="en">Eyescoutdata is a technology holding company. We design, build and operate software products — from games and interactive entertainment to AI systems, automation and security — through a portfolio of companies and products.</p>
+    <p data-lang="pt">A Eyescoutdata é uma holding de tecnologia. Projetamos, construímos e operamos produtos de software — de jogos e entretenimento interativo a sistemas de IA, automação e segurança — por meio de um portfólio de empresas e produtos.</p>
+
+    <div class="stat">
+      <div><b>130+</b><span data-lang="en">countries reached</span><span data-lang="pt">países alcançados</span></div>
+      <div><b>5+</b><span data-lang="en">active products</span><span data-lang="pt">produtos ativos</span></div>
+      <div><b>1</b><span data-lang="en">holding, many companies</span><span data-lang="pt">holding, várias empresas</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2 data-lang="en">What we do</h2>
+    <h2 data-lang="pt">O que fazemos</h2>
+    <p class="lead" data-lang="en">A single holding, multiple fronts. Our teams and companies operate across the full software spectrum:</p>
+    <p class="lead" data-lang="pt">Uma única holding, várias frentes. Nossos times e empresas atuam em todo o espectro do software:</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot"></span><span data-lang="en">Software Development</span><span data-lang="pt">Desenvolvimento de Software</span></h3>
+        <p data-lang="en">Web platforms, applications and back-end systems built end to end.</p>
+        <p data-lang="pt">Plataformas web, aplicativos e sistemas de back-end construídos de ponta a ponta.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span><span data-lang="en">Games &amp; Entertainment</span><span data-lang="pt">Jogos &amp; Entretenimento</span></h3>
+        <p data-lang="en">Original game titles and interactive experiences for the gaming sector.</p>
+        <p data-lang="pt">Jogos originais e experiências interativas para o setor de games.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span><span data-lang="en">Artificial Intelligence</span><span data-lang="pt">Inteligência Artificial</span></h3>
+        <p data-lang="en">Development and aggregation of AI — agents, automation and applied intelligence inside real products.</p>
+        <p data-lang="pt">Desenvolvimento e agregação de IA — agentes, automação e inteligência aplicada dentro de produtos reais.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span><span data-lang="en">Automation &amp; Editorial</span><span data-lang="pt">Automação &amp; Redações</span></h3>
+        <p data-lang="en">Automation pipelines and tooling for newsrooms and content operations.</p>
+        <p data-lang="pt">Pipelines de automação e ferramentas para redações e operações de conteúdo.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span><span data-lang="en">Security</span><span data-lang="pt">Segurança</span></h3>
+        <p data-lang="en">Security-minded engineering across everything we ship.</p>
+        <p data-lang="pt">Engenharia com mentalidade de segurança em tudo o que entregamos.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span><span data-lang="en">Services for Organizations</span><span data-lang="pt">Serviços para Organizações</span></h3>
+        <p data-lang="en">Outsourced technology services for companies and organizations.</p>
+        <p data-lang="pt">Serviços terceirizados de tecnologia para empresas e organizações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <h2 data-lang="en">Our products</h2>
+    <h2 data-lang="pt">Nossos produtos</h2>
+    <p class="lead" data-lang="en">Some of the products and companies inside the Eyescoutdata portfolio:</p>
+    <p class="lead" data-lang="pt">Alguns dos produtos e empresas dentro do portfólio Eyescoutdata:</p>
+
+    <div class="prod">
+      <div class="card">
+        <span class="tag" data-lang="en">Artificial Intelligence</span>
+        <span class="tag" data-lang="pt">Inteligência Artificial</span>
+        <h3>Nuxs</h3>
+        <p data-lang="en">AI efficiency infrastructure — making large-scale AI usage cheaper and smarter.</p>
+        <p data-lang="pt">Infraestrutura de eficiência de IA — tornando o uso de IA em larga escala mais barato e inteligente.</p>
+      </div>
+      <div class="card">
+        <span class="tag" data-lang="en">Collaboration · AI Agents</span>
+        <span class="tag" data-lang="pt">Colaboração · Agentes de IA</span>
+        <h3>PixelDesk.ai</h3>
+        <p data-lang="en">Virtual pixel-art offices where human teams and AI agents work side by side.</p>
+        <p data-lang="pt">Escritórios virtuais em pixel-art onde times humanos e agentes de IA trabalham lado a lado.</p>
+      </div>
+      <div class="card">
+        <span class="tag" data-lang="en">Gaming &amp; Sports Tech</span>
+        <span class="tag" data-lang="pt">Games &amp; Tecnologia Esportiva</span>
+        <h3>HighScore</h3>
+        <p data-lang="en">Gaming and sports technology platform.</p>
+        <p data-lang="pt">Plataforma de tecnologia para games e esportes.</p>
+      </div>
+      <div class="card">
+        <span class="tag" data-lang="en">Sports Analytics · AI</span>
+        <span class="tag" data-lang="pt">Análise Esportiva · IA</span>
+        <h3>Oddsfy.ai</h3>
+        <p data-lang="en">AI-powered sports analytics, scenarios and insights.</p>
+        <p data-lang="pt">Análises esportivas, cenários e insights com inteligência artificial.</p>
+      </div>
+      <div class="card">
+        <span class="tag" data-lang="en">Game</span>
+        <span class="tag" data-lang="pt">Jogo</span>
+        <h3>Despencando</h3>
+        <p data-lang="en">An original game title by our entertainment studio.</p>
+        <p data-lang="pt">Um jogo original do nosso estúdio de entretenimento.</p>
+      </div>
+    </div>
+
+    <div class="services">
+      <h3 data-lang="en">Beyond our own products</h3>
+      <h3 data-lang="pt">Além dos nossos produtos</h3>
+      <p data-lang="en">Eyescoutdata also delivers outsourced software development, AI integration and technology services for organizations and companies worldwide.</p>
+      <p data-lang="pt">A Eyescoutdata também entrega desenvolvimento de software terceirizado, integração de IA e serviços de tecnologia para organizações e empresas no mundo todo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><span class="eye"></span>Eyescoutdata</div>
+    <div>
+      <span data-lang="en">© 2026 Eyescoutdata LTDA. All rights reserved.</span>
+      <span data-lang="pt">© 2026 Eyescoutdata LTDA. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(l) {
+    document.documentElement.setAttribute('data-active', l);
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+    document.getElementById('btn-en').classList.toggle('on', l === 'en');
+    document.getElementById('btn-pt').classList.toggle('on', l === 'pt');
+    try { localStorage.setItem('esd-lang', l); } catch (e) {}
+  }
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('esd-lang'); } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+    setLang(saved === 'pt' || saved === 'en' ? saved : nav);
+  })();
+</script>
+
+</body>
+</html>
