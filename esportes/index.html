@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esportes e ligas · EyeScout Data</title>
+<meta name="description" content="Os 25 esportes e as ligas e torneios da API EyeScout Data, com busca por nome e país.">
+<link rel="canonical" href="https://eyescoutdata.com/esportes/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--t:#34d9c3;--i:#06141f;--g:#4a5b68;--l:#d9e2e6;--f:#eef4f5;--e:#0a7466}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--i);font:17px/1.55 Onest,system-ui,sans-serif}
+h1,h2,p{margin:0;text-wrap:balance}h1{font-size:clamp(34px,4.2vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.w{max-width:1288px;margin:0 auto;padding-inline:24px}a{color:inherit}
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--l)}header .w{display:flex;align-items:center;gap:20px;height:72px}
+.m{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.1em;font-size:16px;text-decoration:none;margin-right:auto}.m svg{width:30px;height:30px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--i);background:var(--i);color:#fff;font:700 15px Onest,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}.b:hover{background:#17394f}.b:active{transform:translateY(1px)}
+.b.o{background:transparent;color:var(--i)}.b.o:hover{background:var(--i);color:#fff}
+select,input{font:500 16px Onest,sans-serif;color:var(--i);background:#fff;border:1.5px solid #9fb0ba;border-radius:10px;min-height:46px;padding:0 12px;width:100%}header select{width:auto;border-color:var(--l)}
+:focus-visible{outline:3px solid #0b62d6;outline-offset:3px}
+.he{background:var(--t)}.he .w{padding-block:56px 48px;display:grid;gap:18px}.he p{font-size:20px;max-width:36em}
+.nu{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:8px}.nu strong{display:block;font-size:36px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+main .w{padding-block:40px 80px}
+.es{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.es button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #9fb0ba;background:#fff;font:600 15px Onest,sans-serif;color:var(--i);cursor:pointer}
+.es button[aria-pressed=true]{background:var(--i);color:#fff;border-color:var(--i)}.es small{font-weight:500;opacity:.7;margin-left:6px;font-variant-numeric:tabular-nums}
+.fi{display:grid;grid-template-columns:2fr 1fr auto;gap:14px;align-items:end;margin-bottom:18px}.fi label{display:grid;gap:6px;font-weight:600;font-size:15px}.fi label.ck{display:flex}
+.ck{display:flex;align-items:center;align-self:end;gap:8px;min-height:46px;font-weight:600;font-size:15px}.ck input{width:20px;height:20px;min-height:0;accent-color:var(--i)}
+.cn{color:var(--g);font-size:15px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--l);font-size:16px}th{font-size:14px;color:var(--g);font-weight:600}
+td.p{color:var(--g);white-space:nowrap}.tg{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--f);color:var(--e);margin-left:8px}
+.pa{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:22px}.pa span{font-variant-numeric:tabular-nums;color:var(--g)}
+button:disabled{opacity:.4;cursor:default}
+.cta{background:var(--i);color:#fff;border-radius:18px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:48px}.cta h2{font-size:28px}.cta .b{background:var(--t);border-color:var(--t);color:var(--i)}
+footer{background:var(--i);color:#fff;padding-block:36px}footer small{color:#b9cbd4;font-size:14px}
+@media(max-width:700px){.w{padding-inline:16px}.fi{grid-template-columns:1fr}.m{font-size:13px;letter-spacing:.04em}th.p,td.p{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><a class="m" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#34d9c3" stroke-width="9"/><circle cx="50" cy="50" r="16" fill="#34d9c3"/></svg>EYESCOUTDATA</a>
+<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b" href="../#entrar" data-t="Entrar">Entrar</a></div></header>
+<div class="he"><div class="w"><h1 data-t="h1">Esportes e ligas da API</h1><p data-t="sub">Procure a sua liga. Você compra por esporte ou leva todos no plano completo.</p>
+<div class="nu"><div><strong>25</strong><span data-t="n1">esportes</span></div><div><strong id="nl">29.476</strong><span data-t="n2">ligas e torneios</span></div><div><strong>1.283</strong><span data-t="n3">competições de futebol com dados completos</span></div></div></div></div>
+<main><div class="w">
+<div class="es" id="es" role="group" aria-label="Esporte"></div>
+<div class="fi"><label><span data-t="busca">Buscar liga ou torneio</span><input id="q" type="search" autocomplete="off"></label><label><span data-t="pais">País</span><select id="pais"><option value="" data-t="todos">Todos</option></select></label><label class="ck"><input type="checkbox" id="tb"><span data-t="soTabela">Só com classificação</span></label></div>
+<p class="cn" id="cn" aria-live="polite"></p>
+<div style="overflow-x:auto"><table><thead><tr><th data-t="liga">Liga ou torneio</th><th class="p" data-t="pais">País</th></tr></thead><tbody id="tb2"></tbody></table></div>
+<div class="pa"><button class="b o" id="ant" type="button" data-t="ant">Anterior</button><span id="pg"></span><button class="b o" id="prox" type="button" data-t="prox">Próxima</button></div>
+<div class="cta"><div><h2 data-t="cta">Escolha os seus esportes.</h2><p data-t="ctap">US$ 150 por mês por esporte ou liga. US$ 450 por mês com todos os esportes e os radares.</p></div><a class="b" href="../#comprar" data-t="ver">Ver preços</a></div>
+</div></main>
+<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">Todos os direitos reservados.</span></small></div></footer>
+<script>
+{
+const T = { en: { Entrar: 'Sign in', h1: 'Sports and leagues in the API', sub: 'Find your league. Buy by sport, or take every sport in the complete plan.', n1: 'sports', n2: 'leagues and tournaments', n3: 'football competitions with full data', busca: 'Search league or tournament', pais: 'Country', todos: 'All', soTabela: 'Only with standings', liga: 'League or tournament', ant: 'Previous', prox: 'Next', cta: 'Choose your sports.', ctap: 'US$ 150 per month per sport or league. US$ 450 per month with every sport and the radars.', ver: 'See prices', dir: 'All rights reserved.', achou: '{n} leagues', pagina: 'Page {a} of {b}', tabela: 'standings', destaque: 'featured', carregando: 'Loading…' },
+  es: { Entrar: 'Entrar', h1: 'Deportes y ligas de la API', sub: 'Busca tu liga. Compras por deporte o te llevas todos en el plan completo.', n1: 'deportes', n2: 'ligas y torneos', n3: 'competiciones de fútbol con datos completos', busca: 'Buscar liga o torneo', pais: 'País', todos: 'Todos', soTabela: 'Solo con clasificación', liga: 'Liga o torneo', ant: 'Anterior', prox: 'Siguiente', cta: 'Elige tus deportes.', ctap: 'US$ 150 al mes por deporte o liga. US$ 450 al mes con todos los deportes y los radares.', ver: 'Ver precios', dir: 'Todos los derechos reservados.', achou: '{n} ligas', pagina: 'Página {a} de {b}', tabela: 'clasificación', destaque: 'destacada', carregando: 'Cargando…' },
+  pt: { achou: '{n} ligas', pagina: 'Página {a} de {b}', tabela: 'classificação', destaque: 'destaque', carregando: 'Carregando…' } };
+const NOMES = { en: { 'Tênis': 'Tennis', 'Críquete': 'Cricket', 'Futebol': 'Football', 'Basquete': 'Basketball', 'Vôlei': 'Volleyball', 'Tênis de mesa': 'Table tennis', 'Vôlei de praia': 'Beach volleyball', 'Handebol': 'Handball', 'Dardos': 'Darts', 'Sinuca': 'Snooker', 'Hóquei no gelo': 'Ice hockey', 'Futebol gaélico': 'Gaelic football', 'Beisebol': 'Baseball', 'Futebol americano': 'American football', 'Boxe': 'Boxing', 'Futebol australiano': 'Australian rules' },
+  es: { 'Tênis': 'Tenis', 'Críquete': 'Críquet', 'Futebol': 'Fútbol', 'Basquete': 'Baloncesto', 'Vôlei': 'Voleibol', 'Badminton': 'Bádminton', 'Tênis de mesa': 'Tenis de mesa', 'Vôlei de praia': 'Vóley playa', 'Handebol': 'Balonmano', 'Dardos': 'Dardos', 'Futsal': 'Fútbol sala', 'Sinuca': 'Snooker', 'Hóquei no gelo': 'Hockey sobre hielo', 'Futebol gaélico': 'Fútbol gaélico', 'Beisebol': 'Béisbol', 'Futebol americano': 'Fútbol americano', 'Boxe': 'Boxeo', 'Futebol australiano': 'Fútbol australiano' } };
+const $ = (i) => document.getElementById(i), POR = 50;
+let L = 'pt'; try { L = JSON.parse(localStorage.getItem('esd.l')) || 'pt'; } catch {}
+const q0 = new URLSearchParams(location.search).get('lang'); if (q0 === 'en' || q0 === 'es' || q0 === 'pt') L = q0;
+const t = (k, v) => { let s = (T[L] && T[L][k]) || T.pt[k] || k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
+const nomeEsp = (n) => (NOMES[L] && NOMES[L][n]) || n;
+const orig = new Map(); document.querySelectorAll('[data-t]').forEach((e) => orig.set(e, e.textContent));
+const fmt = (n) => n.toLocaleString(L === 'en' ? 'en-US' : L === 'es' ? 'es' : 'pt-BR');
+let D = null, esp = 0, pag = 0;
+const traduz = () => { document.documentElement.lang = L === 'pt' ? 'pt-BR' : L; $('lang').value = L; for (const [e, s] of orig) e.textContent = L === 'pt' ? s : (T[L][e.dataset.t] || s); if (D) { botoes(); lista(); } };
+const botoes = () => { $('es').replaceChildren(...D.e.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === esp)); b.append(nomeEsp(e.n)); const s = document.createElement('small'); s.textContent = fmt(e.t); b.append(s); b.onclick = () => { esp = i; pag = 0; paises(); botoes(); lista(); }; return b; })); };
+const paises = () => { const ps = [...new Set(D.e[esp].l.map((x) => x[1]).filter(Boolean))].sort(); const sel = $('pais'), v = sel.value; sel.replaceChildren(sel.options[0], ...ps.map((p) => { const o = document.createElement('option'); o.value = o.textContent = p; return o; })); sel.value = ps.includes(v) ? v : ''; };
+const sem = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const lista = () => { const q = sem($('q').value.trim()), p = $('pais').value, so = $('tb').checked;
+  const r = D.e[esp].l.filter((x) => (!q || sem(x[0]).includes(q)) && (!p || x[1] === p) && (!so || x[2]));
+  const tot = Math.max(1, Math.ceil(r.length / POR)); if (pag >= tot) pag = tot - 1;
+  $('cn').textContent = t('achou', { n: fmt(r.length) }); $('pg').textContent = t('pagina', { a: pag + 1, b: tot }); $('ant').disabled = pag === 0; $('prox').disabled = pag >= tot - 1;
+  $('tb2').replaceChildren(...r.slice(pag * POR, pag * POR + POR).map((x) => { const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'); a.textContent = x[0];
+    if (x[3]) { const s = document.createElement('span'); s.className = 'tg'; s.textContent = t('destaque'); a.append(s); } else if (x[2]) { const s = document.createElement('span'); s.className = 'tg'; s.textContent = t('tabela'); a.append(s); }
+    b.className = 'p'; b.textContent = x[1] ? (x[1].length === 2 ? x[1].toUpperCase() : x[1]) : '—'; tr.append(a, b); return tr; })); };
+$('q').oninput = () => { pag = 0; lista(); }; $('pais').onchange = () => { pag = 0; lista(); }; $('tb').onchange = () => { pag = 0; lista(); };
+$('ant').onclick = () => { pag--; lista(); scrollTo({ top: $('es').offsetTop - 90 }); }; $('prox').onclick = () => { pag++; lista(); scrollTo({ top: $('es').offsetTop - 90 }); };
+$('lang').onchange = (e) => { L = e.target.value; try { localStorage.setItem('esd.l', JSON.stringify(L)); } catch {} traduz(); };
+$('cn').textContent = t('carregando'); traduz();
+fetch('ligas.json').then((r) => r.json()).then((d) => { D = d; esp = Math.max(0, D.e.findIndex((e) => e.n === 'Futebol')); $('nl').textContent = fmt(D.e.reduce((s, e) => s + e.t, 0)); paises(); botoes(); lista(); });
+}
+</script></body></html>

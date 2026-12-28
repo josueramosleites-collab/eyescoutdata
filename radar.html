@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Funnel+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="radar/radar.css">
+<style>html,body,#radar{margin:0;height:100%;background:#0c1733}#radar .r3{min-height:0;height:100%;padding:0;background:none}#radar .frd-box{height:100%;border:0;border-radius:0}#radar .frd-b{height:100%;aspect-ratio:auto}</style></head>
+<body><div id="radar"></div>
+<script>
+{
+  let m = {}; try { m = JSON.parse(window.name || '{}'); } catch {}
+  const pinta = (nome) => { const c = document.createElement('canvas'), g = c.getContext('2d'), f = "800 120px 'Barlow Condensed','Arial Narrow',sans-serif"; g.font = f; c.width = Math.max(60, Math.ceil(g.measureText(nome).width) + 8); c.height = 132; g.font = f; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(nome, 4, 70); return c.toDataURL(); };
+  const lang = ['pt', 'en', 'es'].includes(m.lang) ? m.lang : 'pt', T = { pt: ['Atlético Norte', 'Real Sul'], en: ['North Athletic', 'South United'], es: ['Atlético Norte', 'Real Sur'] }[lang];
+  try { localStorage.setItem('rq.prefs', JSON.stringify({ lang, langV: 2 })); } catch {}
+  document.documentElement.lang = lang;
+  const nome = String(m.nome || 'SUA MARCA').slice(0, 24);
+  window.__MARCA = { nome, cor: m.cor || '#34d9c3', logo: m.logo || pinta(nome), casa: T[0], fora: T[1] };
+  let espera;
+  addEventListener('message', (e) => {
+    if (e.source !== parent || !e.data || e.data.tipo !== 'marca') return;
+    const d = e.data, antes = window.__MARCA.logo, n = String(d.nome || '').slice(0, 24) || '—';
+    window.__MARCA.nome = n; if (/^#[0-9a-f]{6}$/i.test(d.cor)) window.__MARCA.cor = d.cor;
+    const logo = typeof d.logo === 'string' && d.logo.startsWith('data:image/') ? d.logo : pinta(n);
+    clearTimeout(espera); if (logo !== antes) espera = setTimeout(() => { window.__MARCA.logo = logo; window.__REMONTA && window.__REMONTA(); }, 700);
+  });
+}
+</script>
+<script type="module" src="radar/radar.js"></script></body></html>
