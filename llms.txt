@@ -27,6 +27,36 @@
 - Live radar (ready-made widget, Complete plan): the match on a 3D pitch (football) or court (NBA) that you embed on your site with your name, logo and colour.
 - Labels for statistics, markets and match states in Portuguese, English and Spanish; other languages on request.
 
+## Sports and competitions
+
+25 sports and 29,476 competitions, from top leagues to youth divisions. Full searchable list: https://eyescoutdata.com/esportes/ (data file: https://eyescoutdata.com/esportes/ligas.json).
+
+- Tennis: 7,998 competitions
+- Esports: 4,730 competitions
+- Cricket: 3,416 competitions
+- Football: 3,078 competitions
+- Basketball: 1,589 competitions
+- Volleyball: 1,450 competitions
+- Badminton: 1,336 competitions
+- Table tennis: 1,330 competitions
+- Beach volleyball: 827 competitions
+- Handball: 778 competitions
+- Darts: 548 competitions
+- Futsal: 424 competitions
+- Snooker: 352 competitions
+- Ice hockey: 320 competitions
+- Rugby union: 254 competitions
+- Floorball: 248 competitions
+- Bandy: 188 competitions
+- Gaelic football: 141 competitions
+- Baseball: 113 competitions
+- Hurling: 105 competitions
+- Rugby league: 90 competitions
+- MMA: 65 competitions
+- American football: 37 competitions
+- Boxing: 31 competitions
+- Australian rules: 28 competitions
+
 ## Why it is different
 
 - Ready to show: xG, xGOT, score predictions, win probabilities and fair odds come already calculated; you display them, you do not compute them.
