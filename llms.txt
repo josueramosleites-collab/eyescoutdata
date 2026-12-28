@@ -13,7 +13,10 @@
 
 - Fixtures and live scores: status, score and clock, before and during the match.
 - Match statistics: shots, shots on target, attacks, dangerous attacks, possession, corners, yellow and red cards.
-- Expected goals (xG) for each team.
+- Expected goals (xG and xGOT) for each team, pre-match and live.
+- Minute-by-minute timeline: goals, cards and substitutions; in the NBA, every basket, the score and the end of each quarter.
+- Match analysis before kick-off.
+- Head-to-head: past meetings between the teams, and even between horses in racing.
 - Pre-match odds by market and line (in the example match below: 196 odds across 17 markets, including full-time result, totals, Asian handicap, both teams to score and first- and second-half markets).
 - Live odds that move with the match, with suspended state.
 - Score predictions: most likely full-time and half-time scores, with win, draw and loss probabilities.
@@ -22,12 +25,12 @@
 - Match facts: stadium, capacity, referees, coaches and weather.
 - Injuries and suspensions for each team.
 - Live radar (ready-made widget, Complete plan): the match on a 3D pitch (football) or court (NBA) that you embed on your site with your name, logo and colour.
-- Labels for statistics, markets and match states in Portuguese, English and Spanish.
+- Labels for statistics, markets and match states in Portuguese, English and Spanish; other languages on request.
 
 ## Why it is different
 
-- Ready to show: xG, score predictions, win probabilities and fair odds come already calculated; you display them, you do not compute them.
-- Ready to read: every statistic and market comes with its display name in Portuguese, English or Spanish.
+- Ready to show: xG, xGOT, score predictions, win probabilities and fair odds come already calculated; you display them, you do not compute them.
+- Ready to read: every statistic and market comes with its display name in Portuguese, English or Spanish, and other languages on request.
 - Ready-made radar (Complete plan): a branded live match view without building a pitch or animations.
 - Self-service: public prices, online checkout, monthly or annual subscription, no sales call needed. After purchase, the customer generates the API key in their account.
 
