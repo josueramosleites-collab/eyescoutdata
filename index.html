@@ -63,7 +63,7 @@ legend{font-weight:700;font-size:20px;padding:0;margin-bottom:14px}fieldset{bord
 .fo{background:var(--t)}.fo .s{color:var(--i);margin-top:18px}.cx{background:#fff;border-radius:20px;padding:28px;display:grid;gap:16px}.d3{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ok{background:var(--f);border-radius:10px;padding:12px 14px;font-size:15px}
 footer{background:var(--i);color:#fff;padding-block:44px}footer .w{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}footer a{text-decoration:none;font-size:15px}footer a:hover{text-decoration:underline}.erro{color:#b42318;font-size:15px}.selo{font-weight:700}footer small{font-size:14px;color:#b9cbd4;width:100%}
-.en{min-height:calc(100vh - 72px);display:grid;place-items:center;background:var(--t);padding:40px 16px}.en .cx{width:min(440px,100%);padding:36px}
+.en{min-height:calc(100vh - 72px);display:grid;place-items:center;background:var(--t);padding:40px 16px}.en .cx{width:100%;padding:36px}.cxw{width:min(440px,100%);display:grid;gap:12px}.ab{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:14px;padding:5px;gap:5px}.ab a{min-height:44px;display:grid;place-items:center;border-radius:10px;font-weight:700;text-decoration:none;color:var(--g)}.ab a:focus-visible{outline:3px solid var(--e);outline-offset:2px}.ab a[aria-selected=true]{background:var(--i);color:#fff}.cp{display:grid;gap:0}.cp .ln{padding:12px 0}
 .gg{background:#fff;color:var(--i);border-color:#9fb0ba}.gg:hover{background:var(--f)}.gg svg{width:20px;height:20px}
 .ou{display:flex;align-items:center;gap:12px;color:var(--g);font-size:14px}.ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--l)}
 .ac{background:var(--f);min-height:calc(100vh - 72px);padding-block:44px 80px}.at{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:26px}.at h1{font-size:36px}
@@ -74,12 +74,12 @@ footer{background:var(--i);color:#fff;padding-block:44px}footer .w{display:flex;
 .ch{display:grid;gap:10px;max-height:300px;overflow:auto}.ch p{background:var(--f);border-radius:14px;padding:11px 14px;font-size:16px;justify-self:start;max-width:85%}.ch p.eu{background:var(--i);color:#fff;justify-self:end}.en2{display:flex;gap:8px}
 .av{color:var(--g);font-size:14px}
 @media(max-width:1000px){nav{display:none}header .w{gap:10px}.m{margin-right:auto}.he .w,.d2,.cm,.gr{grid-template-columns:minmax(0,1fr)}.he .w{gap:28px;min-height:0;padding-block:32px}.li,.pr{grid-template-columns:1fr 1fr}section{padding-block:68px}.re{position:static}}
-@media(max-width:640px){.w{padding-inline:16px}.m{font-size:13px;gap:7px;letter-spacing:.04em}.m svg{width:26px;height:26px}header .w{gap:8px}header select{padding:0 6px}.b.p{padding:0 14px}.ct,.tl,.li,.pl,.d3,.lg2,.pg2{grid-template-columns:minmax(0,1fr)}.li1{padding:12px}.li1 b{font-size:15px;padding-right:24px}.rd iframe{aspect-ratio:1/1}.li div{padding-bottom:20px}.he p{font-size:18px;margin:16px 0 20px}.r .b{width:100%}.lo img{height:30px}}
+@media(max-width:640px){#bt-criar{display:none}.w{padding-inline:16px}.m{font-size:13px;gap:7px;letter-spacing:.04em}.m svg{width:26px;height:26px}header .w{gap:8px}header select{padding:0 6px}.b.p{padding:0 14px}.ct,.tl,.li,.pl,.d3,.lg2,.pg2{grid-template-columns:minmax(0,1fr)}.li1{padding:12px}.li1 b{font-size:15px;padding-right:24px}.rd iframe{aspect-ratio:1/1}.li div{padding-bottom:20px}.he p{font-size:18px;margin:16px 0 20px}.r .b{width:100%}.lo img{height:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header><div class="w"><a class="m" href="#inicio" aria-label="EyeScout Data"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#34d9c3" stroke-width="9"/><circle cx="50" cy="50" r="16" fill="#34d9c3"/></svg>EYESCOUTDATA</a>
 <nav><a href="#radar">Radar</a><a href="#dados">Dados</a><a href="#comprar">Esportes e preços</a><a href="esportes/" data-pg>Ligas</a></nav>
-<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b p" href="#entrar" id="bt-entrar">Entrar</a></div></header>
+<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b o p" href="#entrar" id="bt-entrar">Entrar</a><a class="b p" href="#criar" id="bt-criar">Criar conta</a></div></header>
 
 <main id="v-site">
 <div class="he" id="inicio"><div class="w"><div><h1>O jogo ao vivo dentro do seu site.</h1><p>Radar 3D de futebol e NBA com a sua marca, e dados de 25 esportes. Você paga só pelo que escolher.</p><div class="r"><a class="b" href="#comprar">Escolher esportes</a><a class="b o" href="esportes/" data-pg>Ver esportes e ligas</a></div></div>
@@ -97,14 +97,14 @@ footer{background:var(--i);color:#fff;padding-block:44px}footer .w{display:flex;
 
 </main>
 
-<main id="v-entrar" class="en" hidden><form class="cx" id="fe" novalidate><h1 style="font-size:34px">Entre na sua conta</h1><p style="color:var(--g)">Se ainda não tem conta, ela é criada na hora.</p><label>E-mail<input id="ee" type="email" required autocomplete="email" inputmode="email"></label><p class="erro" id="er-e" role="alert" hidden></p><button class="b">Receber código</button></form>
-<form class="cx" id="fk" novalidate hidden><h1 style="font-size:34px">Confira seu e-mail</h1><p style="color:var(--g)"><span>Mandamos um código de 6 números para</span> <b id="em"></b></p><label>Código<input id="ek" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="letter-spacing:8px;font-size:24px;text-align:center"></label><p class="erro" id="er-k" role="alert" hidden></p><button class="b">Entrar</button><button type="button" class="b o" id="outro">Usar outro e-mail</button></form></main>
+<main id="v-entrar" class="en" hidden><div class="cxw"><div class="ab" role="tablist" aria-label="Conta"><a href="#entrar" role="tab" id="ab-e">Entrar</a><a href="#criar" role="tab" id="ab-c">Criar conta</a></div><form class="cx" id="fe" novalidate><h1 style="font-size:34px" id="fe-t1">Entre na sua conta</h1><h1 style="font-size:34px" id="fe-t2" hidden>Crie sua conta</h1><p style="color:var(--g)" id="fe-s1">Digite seu e-mail. Mandamos um código para você entrar, sem senha.</p><p style="color:var(--g)" id="fe-s2" hidden>Digite seu e-mail. Mandamos um código para confirmar e a conta fica pronta.</p><label>E-mail<input id="ee" type="email" required autocomplete="email" inputmode="email"></label><p class="erro" id="er-e" role="alert" hidden></p><button class="b" id="fe-b1">Receber código</button><button class="b" id="fe-b2" hidden>Criar conta</button></form>
+<form class="cx" id="fk" novalidate hidden><h1 style="font-size:34px">Confira seu e-mail</h1><p style="color:var(--g)"><span>Mandamos um código de 6 números para</span> <b id="em"></b></p><label>Código<input id="ek" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="letter-spacing:8px;font-size:24px;text-align:center"></label><p class="erro" id="er-k" role="alert" hidden></p><button class="b">Entrar</button><button type="button" class="b o" id="outro">Usar outro e-mail</button></form></div></main>
 
-<main id="v-conta" class="ac" hidden><div class="w"><div class="at"><div><h1>Minha conta</h1><p class="av" id="ce"></p></div><button class="b o p" type="button" id="sair">Sair</button></div>
+<main id="v-conta" class="ac" hidden><div class="w"><div class="at"><div><h1>Minha conta</h1><p class="av" id="ce"></p></div><div class="r"><a class="b p" href="#comprar">Comprar</a><button class="b o p" type="button" id="sair">Sair</button></div></div>
 <div class="k" id="nk" hidden style="margin-bottom:20px;border:2px solid var(--e)"><h3>Sua nova chave da API</h3><p>Guarde agora: ela aparece uma vez só. A chave anterior não funciona mais.</p><div class="ln"><code id="nkt"></code><button class="b p" type="button" id="cop">Copiar</button></div></div>
 <div class="pg" id="sem" hidden><div><strong>Ainda não há compra com este e-mail</strong><span>Escolha os esportes e pague: o projeto aparece aqui, com a sua chave da API.</span></div><a class="b" href="#comprar">Escolher esportes</a></div>
 <div id="pj"></div>
-<div class="k" style="margin-top:20px"><h3>Como usar a API</h3><p>Mande a chave no cabeçalho <code>Authorization: Bearer</code>. A documentação completa está em <a href="https://api.eyescoutdata.com/docs" target="_blank" rel="noopener">api.eyescoutdata.com/docs</a>.</p></div></div></main>
+<div class="k" style="margin-top:20px"><h3>Como usar a API</h3><p>Mande a chave no cabeçalho&nbsp;<code>Authorization: Bearer</code>. A documentação completa está em <a href="https://api.eyescoutdata.com/docs" target="_blank" rel="noopener">api.eyescoutdata.com/docs</a>.</p></div></div></main>
 
 <footer><div class="w"><a class="m" href="#inicio">EYESCOUTDATA</a><a href="#comprar">Comprar</a><a href="esportes/" data-pg>Ligas</a><a href="#entrar">Entrar</a><a href="/empresa/">Empresa</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a><small>© 2026 Eyescoudata LTDA. Todos os direitos reservados.</small></div></footer>
 <script>
@@ -223,6 +223,13 @@ const D = {
 'Comprar':['Buy','Comprar'],
 'Contato':['Contact','Contacto'],
 'Entrar':['Sign in','Entrar'],
+'Criar conta':['Create account','Crear cuenta'],
+'Crie sua conta':['Create your account','Crea tu cuenta'],
+'Digite seu e-mail. Mandamos um código para você entrar, sem senha.':['Enter your email. We send you a code to sign in, no password needed.','Escribe tu correo. Te enviamos un código para entrar, sin contraseña.'],
+'Digite seu e-mail. Mandamos um código para confirmar e a conta fica pronta.':['Enter your email. We send a code to confirm it, and your account is ready.','Escribe tu correo. Te enviamos un código para confirmarlo y tu cuenta queda lista.'],
+'Minhas compras':['My purchases','Mis compras'],
+'Anual':['Yearly','Anual'],
+'dias':['days','días'],
 'Falar com vendas':['Talk to sales','Hablar con ventas'],
 'Nome no radar':['Name on the radar','Nombre en el radar'],
 'Enviar logo':['Upload logo','Subir logo'],
@@ -278,7 +285,7 @@ $('cores').onclick = (e) => { const b = e.target.closest('button'); if (b) { cor
 $('logo').onchange = (e) => { const a = e.target.files[0]; if (!a) return; const r = new FileReader(); r.onload = () => { logo = r.result; $('lgt').textContent = t('Logo enviada'); manda(); }; r.readAsDataURL(a); };
 const resumo = () => { const tudo = $('pl1').checked, it = tudo ? [t('Todos os esportes'), t('Radar de futebol'), t('Radar da NBA')] : [...document.querySelectorAll('#prods :checked,#nba:checked')].map((c) => t(c.value));
   $('esp').disabled = $('lig').disabled = tudo; const an = $('ano').checked, k = an ? .8 : 1, m = (tudo ? 450 : 150 * it.length) * k; $('p1').textContent = 'US$ ' + 150 * k; $('p2').textContent = 'US$ ' + 450 * k; $('rp').textContent = 'US$ ' + m; $('ra').hidden = !an; $('rv').textContent = 'US$ ' + (m * 12).toLocaleString(L === 'en' ? 'en-US' : 'pt-BR'); $('rt').textContent = t(tudo ? 'Completo' : 'Por esporte ou liga'); $('rl').replaceChildren(...it.map((x) => { const l = document.createElement('li'); l.textContent = x; return l; })); $('rd').hidden = tudo || it.length < 3; document.querySelector('#ped .v').disabled = !it.length; };
-const idioma = () => { document.documentElement.lang = L === 'pt' ? 'pt-BR' : L; $('lang').value = L; for (const [n, s] of nos) n.data = s.startsWith('© 2026') ? '© 2026 Eyescoudata LTDA. ' + t('Todos os direitos reservados.') : t(s); if (!tocou) $('nome').value = t('SUA MARCA'); resumo(); abre(); manda(); };
+const idioma = () => { document.documentElement.lang = L === 'pt' ? 'pt-BR' : L; $('bt-entrar').textContent = t(conta ? 'Minha conta' : 'Entrar'); $('lang').value = L; for (const [n, s] of nos) n.data = s.startsWith('© 2026') ? '© 2026 Eyescoudata LTDA. ' + t('Todos os direitos reservados.') : t(s); if (!tocou) $('nome').value = t('SUA MARCA'); resumo(); abre(); manda(); };
 $('lang').onchange = (e) => { L = e.target.value; ls('esd.l', L); idioma(); desenha(); };
 $('ped').oninput = resumo;
 
@@ -291,10 +298,11 @@ let conta = null, mail = '';
 const loc = () => (L === 'pt' ? 'pt-BR' : L === 'es' ? 'es' : 'en-US');
 const kb = (n) => n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
 const mk = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+const dinheiro = (v, m) => { const cod = String(m || 'usd').toUpperCase(); try { return v.toLocaleString(loc(), { style: 'currency', currency: cod }); } catch { return v.toFixed(2) + ' ' + cod; } };
 const linha = (rot, val) => { const d = mk('div', null, 'ln'); d.append(mk('span', rot), mk('b', val)); return d; };
 const ST = { active: 'Ativo', overdue: 'Pagamento atrasado', unpaid: 'Sem pagamento', no_purchase: 'Aguardando pagamento' };
 const desenha = () => {
-  if (!conta) return; $('ce').textContent = conta.email; $('bt-entrar').textContent = t('Minha conta'); $('bt-entrar').href = '#conta';
+  if (!conta) return; $('ce').textContent = conta.email; $('bt-entrar').textContent = t('Minha conta'); $('bt-entrar').href = '#conta'; $('bt-criar').hidden = true;
   const ps = conta.projects.filter((p) => p.status !== 'no_purchase'); $('sem').hidden = ps.length > 0; const box = $('pj'); box.textContent = '';
   for (const p of ps) {
     const g = mk('div', null, 'gr'), a = mk('div'), b = mk('div'), k1 = mk('div', null, 'k'), k2 = mk('div', null, 'k'), k3 = mk('div', null, 'k');
@@ -307,24 +315,31 @@ const desenha = () => {
     gb.onclick = () => { if (p.key_ending) { lk.replaceChildren(mk('span', t('A chave atual para de funcionar agora. Gerar uma nova?'))); const s = mk('button', t('Sim, gerar'), 'b p'), n = mk('button', t('Cancelar'), 'b o p'); s.type = n.type = 'button'; n.onclick = desenha; s.onclick = () => gera(p, s); lk.append(s, n); } else gera(p, gb); };
     k2.append(linha(t('IPs selados'), p.ips.length ? p.ips.join(', ') : t('Nenhum ainda'))); if (p.mode === 'limited') k2.append(mk('p', t('Modo limitado até selar o IP do seu servidor.'), 'av'));
     k3.append(mk('h3', t('Pedidos hoje')), linha(p.today.requests.toLocaleString(loc()) + ' / ' + p.today.limit_requests.toLocaleString(loc()), ''), mk('h3', t('Dados hoje')), linha(kb(p.today.bytes) + ' / ' + kb(p.today.limit_bytes), ''));
-    a.append(k1, k2); b.append(k3); g.append(a, b); box.append(topo, g);
+    // minhas compras (dono, 28/12): cada pagamento deste projeto, do mais novo ao mais antigo
+    const k4 = mk('div', null, 'k cp'); k4.append(mk('h3', t('Minhas compras')));
+    for (const c of p.purchases || []) k4.append(linha(new Date(c.date).toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + (c.days === 365 ? t('Anual') : c.days === 30 || c.days == null ? t('Mensal') : c.days + ' ' + t('dias')),
+      c.amount == null || !c.currency ? '—' : dinheiro(c.amount / 100, c.currency)));
+    if (!(p.purchases || []).length) k4.append(mk('p', '—', 'av'));
+    a.append(k1, k2); b.append(k3, k4); g.append(a, b); box.append(topo, g);
   }
 };
 const gera = (p, bt) => { bt.disabled = true; api('POST', '/v1/conta/chave', { project: p.id }).then((r) => { if (!r.ok) { bt.disabled = false; return; } $('nkt').textContent = r.j.api_key; $('nk').hidden = false; p.key_ending = r.j.api_key.slice(-4); desenha(); scrollTo(0, 0); }).catch(() => { bt.disabled = false; }); };
 const carrega = () => api('GET', '/v1/conta').then((r) => { conta = r.ok ? r.j : null; if (conta) desenha(); return conta; }).catch(() => null);
-$('fe').onsubmit = (e) => { e.preventDefault(); const v = $('ee').value.trim(), bt = e.target.querySelector('button'); $('er-e').hidden = true;
+$('fe').onsubmit = (e) => { e.preventDefault(); const v = $('ee').value.trim(), bt = e.target.querySelector('button:not([hidden])'); $('er-e').hidden = true;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return falha($('er-e'), { error: { code: 'invalid_email' } }); bt.disabled = true;
   api('POST', '/v1/conta/codigo', { email: v, lang: L }).then((r) => { bt.disabled = false; if (!r.ok) return falha($('er-e'), r.j); mail = v; $('em').textContent = v; $('fe').hidden = true; $('fk').hidden = false; $('ek').focus(); }).catch(() => { bt.disabled = false; falha($('er-e')); }); };
 $('fk').onsubmit = (e) => { e.preventDefault(); const v = $('ek').value.replace(/\D/g, ''), bt = e.target.querySelector('button'); $('er-k').hidden = true;
   if (v.length !== 6) return falha($('er-k'), { error: { code: 'invalid_code' } }); bt.disabled = true;
-  api('POST', '/v1/conta/entrar', { email: mail, code: v }).then((r) => { bt.disabled = false; if (!r.ok) return falha($('er-k'), r.j); $('ek').value = ''; $('fk').hidden = true; $('fe').hidden = false; carrega().then(() => { location.hash = 'conta'; }); }).catch(() => { bt.disabled = false; falha($('er-k')); }); };
+  api('POST', '/v1/conta/entrar', { email: mail, code: v }).then((r) => { bt.disabled = false; if (!r.ok) return falha($('er-k'), r.j); $('ek').value = ''; $('fk').hidden = true; $('fe').hidden = false; carrega().then(() => { history.replaceState(null, '', '#conta'); rota(); }); }).catch(() => { bt.disabled = false; falha($('er-k')); }); };
 $('outro').onclick = () => { $('fk').hidden = true; $('fe').hidden = false; $('ee').focus(); };
-$('sair').onclick = () => api('POST', '/v1/conta/sair', {}).then(() => { conta = null; $('nk').hidden = true; $('bt-entrar').textContent = t('Entrar'); $('bt-entrar').href = '#entrar'; location.hash = 'inicio'; });
+$('sair').onclick = () => api('POST', '/v1/conta/sair', {}).then(() => { conta = null; $('nk').hidden = true; $('bt-entrar').textContent = t('Entrar'); $('bt-entrar').href = '#entrar'; $('bt-criar').hidden = false; location.hash = 'inicio'; });
 $('cop').onclick = () => { const k = $('nkt').textContent; (navigator.clipboard ? navigator.clipboard.writeText(k) : Promise.reject()).then(() => { $('cop').textContent = t('Copiado'); }).catch(() => { const r = document.createRange(); r.selectNodeContents($('nkt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
 $('ped').onsubmit = (e) => { e.preventDefault(); const tudo = $('pl1').checked, bt = e.target.querySelector('.v'); $('er-compra').hidden = true; bt.disabled = true;
   const sports = tudo ? [] : [...document.querySelectorAll('#prods :checked,#nba:checked')].map((c) => c.value);
   api('POST', '/v1/compra', { plan: tudo ? 'complete' : 'sport', period: $('ano').checked ? 'year' : 'month', sports, lang: L }).then((r) => { if (r.ok && r.j.url) { location.href = r.j.url; return; } bt.disabled = false; falha($('er-compra'), r.j); }).catch(() => { bt.disabled = false; falha($('er-compra')); }); };
-let ant = 'site'; const rota = () => { const h = location.hash.slice(1), v = h === 'entrar' || h === 'conta' ? h : 'site'; for (const x of ['site', 'entrar', 'conta']) $('v-' + x).hidden = x !== v; if (v !== 'site') scrollTo(0, 0); else if (ant !== 'site') { const a = $(h || 'inicio'); if (a) a.scrollIntoView({ behavior: 'instant' }); } ant = v; };
+let ant = 'site', ultimaAba = ''; const rota = () => { const h0 = location.hash.slice(1), cr = h0 === 'criar', h = cr ? 'entrar' : h0, v = h === 'entrar' || h === 'conta' ? h : 'site';
+  if (v === 'entrar' && conta) { history.replaceState(null, '', '#conta'); rota(); return; }
+  if (v === 'entrar') { if (ant === 'entrar' && h0 !== ultimaAba) { $('fk').hidden = true; $('fe').hidden = false; } ultimaAba = h0; for (const i of ['t', 's', 'b']) { $('fe-' + i + '1').hidden = cr; $('fe-' + i + '2').hidden = !cr; } $('ab-e').setAttribute('aria-selected', String(!cr)); $('ab-c').setAttribute('aria-selected', String(cr)); } for (const x of ['site', 'entrar', 'conta']) $('v-' + x).hidden = x !== v; if (v !== 'site') scrollTo(0, 0); else if (ant !== 'site') { const a = $(h || 'inicio'); if (a) a.scrollIntoView({ behavior: 'instant' }); } ant = v; };
 addEventListener('hashchange', () => { if (location.hash === '#conta' && !conta) carrega().then((c) => { if (!c) location.hash = 'entrar'; else rota(); }); else rota(); }); idioma(); carrega().then((c) => { if (location.hash === '#conta' && !c) location.hash = 'entrar'; rota(); });
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('video').forEach((v) => { v.autoplay = false; v.pause(); });
 }
