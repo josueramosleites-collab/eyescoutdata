@@ -1,0 +1,40 @@
+# EyeScout Data
+
+> EyeScout Data sells a sports data API with the data already prepared to show to an audience, plus a ready-to-embed live 3D radar for football and the NBA that carries the customer's own name and logo. Prices are public and you buy online: US$ 150 per month per sport or league, or US$ 450 per month for everything including the radar. Annual plans are 20% off (US$ 1,440 and US$ 4,320 per year).
+
+## Docs
+
+- [Website](https://eyescoutdata.com/): product, prices and checkout, in Portuguese, English and Spanish
+- [API documentation](https://api.eyescoutdata.com/docs): every route and field
+- [OpenAPI description](https://api.eyescoutdata.com/openapi.json): machine-readable API description
+- [Buy](https://eyescoutdata.com/#comprar): checkout by Stripe, in US dollars
+
+## What the API delivers
+
+- Fixtures and live scores: status, score and clock, before and during the match.
+- Match statistics: shots, shots on target, attacks, dangerous attacks, possession, corners, yellow and red cards.
+- Expected goals (xG) for each team.
+- Pre-match odds by market and line (in the example match below: 196 odds across 17 markets, including full-time result, totals, Asian handicap, both teams to score and first- and second-half markets).
+- Live odds that move with the match, with suspended state.
+- Score predictions: most likely full-time and half-time scores, with win, draw and loss probabilities.
+- Match picks for football matches: market, side, line, probability and fair odd.
+- Standings: league table and knockout rounds, updated during the match.
+- Match facts: stadium, capacity, referees, coaches and weather.
+- Injuries and suspensions for each team.
+- Live radar (ready-made widget, Complete plan): the match on a 3D pitch (football) or court (NBA) that you embed on your site with your name, logo and colour.
+- Labels for statistics, markets and match states in Portuguese, English and Spanish.
+
+## Why it is different
+
+- Ready to show: xG, score predictions, win probabilities and fair odds come already calculated; you display them, you do not compute them.
+- Ready to read: every statistic and market comes with its display name in Portuguese, English or Spanish.
+- Ready-made radar (Complete plan): a branded live match view without building a pitch or animations.
+- Self-service: public prices, online checkout, monthly or annual subscription, no sales call needed. After purchase, the customer generates the API key in their account.
+
+## Example (real match, Saudi Super Cup, 23 Dec 2026, Al Ahli Jeddah 1-3 Al-Nassr Riyadh)
+
+Possession 59%-41%, shots 10-17, shots on target 1-9, dangerous attacks 50-23, corners 7-4, yellow cards 2-2, xG 0.80-1.36. Pre-match odds: home 2.90, draw 3.40, away 2.20; over 2.5 goals 1.50, under 2.50; both teams to score yes 1.44, no 2.63.
+
+## Account
+
+Buy and manage your subscription at https://eyescoutdata.com/ (Create account / Sign in).
