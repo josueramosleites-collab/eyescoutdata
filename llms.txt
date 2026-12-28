@@ -27,6 +27,10 @@
 - Live radar (ready-made widget, Complete plan): the match on a 3D pitch (football) or court (NBA) that you embed on your site with your name, logo and colour.
 - Labels for statistics, markets and match states in Portuguese, English and Spanish; other languages on request.
 
+## Coming soon (not on sale, not in any plan)
+
+- AI match narrator (coming soon, not on sale yet): an AI that will narrate the plays and comment on the match for your audience, live, like the Fly assistant inside Oddsfy.
+
 ## Sports and competitions
 
 25 sports and 29,476 competitions, from top leagues to youth divisions. Full searchable list: https://eyescoutdata.com/esportes/ (data file: https://eyescoutdata.com/esportes/ligas.json).
