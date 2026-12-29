@@ -1,77 +1,47 @@
 # EyeScout Data
 
-> EyeScout Data sells a sports data API with the data already prepared to show to an audience, plus a ready-to-embed live 3D radar for football and the NBA that carries the customer's own name and logo. Prices are public and you buy online: US$ 150 per month per sport or league, or US$ 450 per month for everything including the radar. Annual plans are 20% off (US$ 1,440 and US$ 4,320 per year).
+> EyeScout Data sells a sports data API for developers and AI agents, with the data already prepared to show to an audience, plus a ready-to-embed live 3D radar for football and the NBA that carries the customer's own name and logo. It works over REST, a live WebSocket push and an MCP server. Prices are public and you buy online: US$ 150 per month per sport or league, or US$ 450 per month for everything including the radar. Annual plans are 20% off (US$ 1,440 and US$ 4,320 per year).
 
 ## Docs
 
+- [Full guide for LLMs and AI agents](https://api.eyescoutdata.com/llms-full.txt): every sport, market, statistic, route, limit and MCP tool, with examples and the MCP setup for each client
+- [API summary for LLMs](https://api.eyescoutdata.com/llms.txt)
+- [API documentation](https://api.eyescoutdata.com/docs): every route and field, with copy-ready curl examples
+- [OpenAPI 3.1 description](https://api.eyescoutdata.com/openapi.json): machine-readable API description
+- [MCP server](https://api.eyescoutdata.com/mcp): Streamable HTTP, read-only tools for events, odds, match sections and bet settlement, with your API key in the Authorization header
 - [Website](https://eyescoutdata.com/): product, prices and checkout, in Portuguese, English and Spanish
-- [API documentation](https://api.eyescoutdata.com/docs): every route and field
-- [OpenAPI description](https://api.eyescoutdata.com/openapi.json): machine-readable API description
-- [Buy](https://eyescoutdata.com/#comprar): checkout by Stripe, in US dollars
+- [Buy](https://eyescoutdata.com/#comprar): checkout by card, in US dollars
+
+## Sports with live data in the API today
+
+Football, basketball (NBA), futsal, handball, volleyball, eSports, darts, cricket and horse racing. The up-to-date list, with what each sport delivers, is in the full guide above.
 
 ## What the API delivers
 
-- Fixtures and live scores: status, score and clock, before and during the match.
-- Match statistics: shots, shots on target, attacks, dangerous attacks, possession, corners, yellow and red cards.
-- Expected goals (xG and xGOT) for each team, pre-match and live.
+- Fixtures and live scores: status, score and clock, before and during the event.
+- Match statistics: in football, shots, shots on target, attacks, dangerous attacks, possession, corners and cards; in the NBA, field goals, free throws, fouls and timeouts; per-sport statistics where the sport has them.
+- Expected goals (xG and xGOT) for each football team, pre-match and live.
 - Minute-by-minute timeline: goals, cards and substitutions; in the NBA, every basket, the score and the end of each quarter.
-- Match analysis before kick-off.
-- Head-to-head: past meetings between the teams, and even between horses in racing.
-- Pre-match odds by market and line (in the example match below: 196 odds across 17 markets, including full-time result, totals, Asian handicap, both teams to score and first- and second-half markets).
-- Live odds that move with the match, with suspended state.
-- Score predictions: most likely full-time and half-time scores, with win, draw and loss probabilities.
-- Match picks for football matches: market, side, line, probability and fair odd.
-- Standings: league table and knockout rounds, updated during the match.
-- Match facts: stadium, capacity, referees, coaches and weather.
-- Injuries and suspensions for each team.
+- Pre-match odds and live odds by market and line, with suspended state.
+- Bet settlement (POST /v1/settle): won, lost, void, half won, half lost or pending, with the same market codes as the odds.
+- Football match sections: score predictions, match picks with fair odds, analysis, head-to-head, standings, match facts and injuries.
 - Live radar (ready-made widget, Complete plan): the match on a 3D pitch (football) or court (NBA) that you embed on your site with your name, logo and colour.
-- Labels for statistics, markets and match states in Portuguese, English and Spanish; other languages on request.
-
-## On request
-
-- AI match narrator (tailor-made, add-on of US$ 100 per month, separate from the plans): an AI that narrates and comments on every match live for your audience, like the Fly assistant inside Oddsfy, built for each company. Order it through support on WhatsApp: https://wa.me/5551994153779
-
-## Sports and competitions
-
-25 sports and 29,476 competitions, from top leagues to youth divisions. Full searchable list: https://eyescoutdata.com/esportes/ (data file: https://eyescoutdata.com/esportes/ligas.json).
-
-- Tennis: 7,998 competitions
-- Esports: 4,730 competitions
-- Cricket: 3,416 competitions
-- Football: 3,078 competitions
-- Basketball: 1,589 competitions
-- Volleyball: 1,450 competitions
-- Badminton: 1,336 competitions
-- Table tennis: 1,330 competitions
-- Beach volleyball: 827 competitions
-- Handball: 778 competitions
-- Darts: 548 competitions
-- Futsal: 424 competitions
-- Snooker: 352 competitions
-- Ice hockey: 320 competitions
-- Rugby union: 254 competitions
-- Floorball: 248 competitions
-- Bandy: 188 competitions
-- Gaelic football: 141 competitions
-- Baseball: 113 competitions
-- Hurling: 105 competitions
-- Rugby league: 90 competitions
-- MMA: 65 competitions
-- American football: 37 competitions
-- Boxing: 31 competitions
-- Australian rules: 28 competitions
+- Labels for statistics, markets and states in Portuguese, English and Spanish; you can add your own language.
 
 ## Why it is different
 
-- Ready to show: xG, xGOT, score predictions, win probabilities and fair odds come already calculated; you display them, you do not compute them.
-- Ready to read: every statistic and market comes with its display name in Portuguese, English or Spanish, and other languages on request.
-- Ready-made radar (Complete plan): a branded live match view without building a pitch or animations.
-- Self-service: public prices, online checkout, monthly or annual subscription, no sales call needed. After purchase, the customer generates the API key in their account.
+- Ready to show: xG, xGOT, score predictions, win probabilities and fair odds come already calculated.
+- Always fresh and fast: the API keeps its own continuously updated copy of every event, and live changes are pushed over one WebSocket as they happen.
+- Built for AI agents: an MCP server with read-only tools, an OpenAPI file and this guide.
+- Settlement included: the same codes in the odds and in the settlement, so a bet can be checked end to end.
+- Self-service: public prices, online checkout, monthly or annual subscription, no sales call. After the purchase, sign in at eyescoutdata.com with the purchase e-mail to get your API key.
 
-## Example (real match, Saudi Super Cup, 23 Dec 2026, Al Ahli Jeddah 1-3 Al-Nassr Riyadh)
+## On request
 
-Possession 59%-41%, shots 10-17, shots on target 1-9, dangerous attacks 50-23, corners 7-4, yellow cards 2-2, xG 0.80-1.36. Pre-match odds: home 2.90, draw 3.40, away 2.20; over 2.5 goals 1.50, under 2.50; both teams to score yes 1.44, no 2.63.
+- AI match narrator (tailor-made, add-on of US$ 100 per month, separate from the plans): our AI narrator calls and comments on every match live for your audience, built for each company. Order it through support on WhatsApp: https://wa.me/5551994153779
 
-## Account
+## Optional
 
-Buy and manage your subscription at https://eyescoutdata.com/ (Create account / Sign in).
+- [Leagues list](https://eyescoutdata.com/esportes/)
+- [Company](https://eyescoutdata.com/empresa/)
+- [Terms](https://eyescoutdata.com/termos.html) and [privacy](https://eyescoutdata.com/privacidade.html)
