@@ -17,7 +17,7 @@
 </ul></section>
 <section><h2 data-t="mercados">Mercados</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Código</th><th data-t="sel">Seleções</th><th data-t="desc">O que é</th></tr></thead><tbody>
 <tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Vencedor da partida (só odds; sem liquidação)</td></tr>
-</tbody></table></div><p class="nt" data-t="merc_nota">Os mesmos códigos de mercado e de seleção nas odds e no POST /v1/settle.</p></section>
+</tbody></table></div><p class="nt" data-t="merc_odds">Os códigos de mercado e de seleção das odds. Sem liquidação: o POST /v1/settle recusa as apostas deste esporte.</p></section>
 <section><h2 data-t="est">Estatísticas</h2><p data-t="en">Ainda sem estatísticas do jogo.</p></section>
 <section><h2 data-t="liq">Liquidação de apostas</h2><p data-t="lq">Sem liquidação: só dados e odds.</p></section>
 <section><h2 data-t="ex">Exemplo</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \

@@ -21,7 +21,8 @@ curl -H "Authorization: Bearer $EYESCOUT_KEY" \
   "https://api.eyescoutdata.com/v1/events?status=live&amp;limit=5"</code></pre></li>
 <li><h2 data-t="p4t">Sele a chave no seu servidor</h2><p data-t="p4">Chame o POST /v1/account/ips uma vez, do seu servidor: isso libera os limites do seu plano. Até lá, a chave funciona no modo limitado.</p>
 <pre><code>curl -X POST -H "Authorization: Bearer $EYESCOUT_KEY" -H "Content-Type: application/json" \
-  -d '{"ips":["203.0.113.10"]}' "https://api.eyescoutdata.com/v1/account/ips"</code></pre></li>
+  -d '{"ips":["203.0.113.10"]}' "https://api.eyescoutdata.com/v1/account/ips"</code></pre>
+<p class="nt" data-t="p4b">Troque o endereço do exemplo pelo IP público do seu servidor. O selo é feito uma vez só: chamar de novo responde 409 ips_already_sealed, e a mudança é pelo suporte.</p></li>
 <li><h2 data-t="p5t">Vá para o ao vivo ou ligue um agente de IA</h2><p data-t="p5">Para as mudanças ao vivo, abra um WebSocket em wss://api.eyescoutdata.com/live. Para o Claude, o Cursor, o VS Code e outros clientes MCP, adicione o servidor MCP:</p>
 <pre><code>claude mcp add --transport http eyescoutdata https://api.eyescoutdata.com/mcp \
   --header "Authorization: Bearer $EYESCOUT_KEY"</code></pre></li>

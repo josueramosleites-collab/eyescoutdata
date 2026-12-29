@@ -13,11 +13,11 @@
 <div class="he"><div class="w"><h1 data-t="h1">Dardos na API EyeScout Data</h1><p data-t="sub">Jogos até 7 dias à frente em todas as ligas, placar ao vivo e final, odds pré-jogo de vencedor e como o jogo terminou. Só dados e odds, sem liquidação.</p></div></div>
 <main><div class="w">
 <section><h2 data-t="cobre">O que vem</h2><ul class="li">
-<li data-t="b1">Placar ao vivo e final.</li><li data-t="b2">Odds pré-jogo de vencedor.</li><li data-t="b3">Como o jogo terminou: encerrado, abandono ou W.O. As ligas simuladas e virtuais ficam de fora.</li>
+<li data-t="b1">Placar ao vivo e final.</li><li data-t="b2">Odds pré-jogo de vencedor.</li><li data-t="b3">Como o jogo terminou: encerrado, abandono ou decidido fora do jogo (awarded). As ligas simuladas e virtuais ficam de fora.</li>
 </ul></section>
 <section><h2 data-t="mercados">Mercados</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Código</th><th data-t="sel">Seleções</th><th data-t="desc">O que é</th></tr></thead><tbody>
 <tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Vencedor da partida (só odds; sem liquidação)</td></tr>
-</tbody></table></div><p class="nt" data-t="merc_nota">Os mesmos códigos de mercado e de seleção nas odds e no POST /v1/settle.</p></section>
+</tbody></table></div><p class="nt" data-t="merc_odds">Os códigos de mercado e de seleção das odds. Sem liquidação: o POST /v1/settle recusa as apostas deste esporte.</p></section>
 <section><h2 data-t="est">Estatísticas</h2><p data-t="en">Ainda sem estatísticas do jogo.</p></section>
 <section><h2 data-t="liq">Liquidação de apostas</h2><p data-t="lq">Sem liquidação: só dados e odds.</p></section>
 <section><h2 data-t="ex">Exemplo</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \

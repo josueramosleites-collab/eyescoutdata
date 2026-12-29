@@ -16,7 +16,7 @@
 <li data-t="b1">Cartela: cada corredor com número, baia, jóquei, treinador, peso e forma; os que não correm, marcados.</li><li data-t="b2">Situação da corrida e odds de vencedor antes da largada.</li><li data-t="b3">Colocações finais, com empates (dead heat).</li><li data-t="b4">A corrida tem corredores e colocações no lugar de mandante, visitante e placar.</li>
 </ul></section>
 <section><h2 data-t="mercados">Mercados</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Código</th><th data-t="sel">Seleções</th><th data-t="desc">O que é</th></tr></thead><tbody>
-<tr><td><code>win</code></td><td><code>id do corredor</code></td><td data-t="m1">O corredor chega em primeiro (no dead heat, ganha com dead_heat_factor)</td></tr><tr><td><code>place</code></td><td><code>id do corredor</code></td><td data-t="m2">O corredor chega dentro dos lugares pagos (anulada na corrida sem mercado de colocado)</td></tr>
+<tr><td><code>win</code></td><td data-t="sr">id do corredor</td><td data-t="m1">O corredor chega em primeiro (no dead heat, ganha com dead_heat_factor)</td></tr><tr><td><code>place</code></td><td data-t="sr">id do corredor</td><td data-t="m2">O corredor chega dentro dos lugares pagos (anulada na corrida sem mercado de colocado)</td></tr>
 </tbody></table></div><p class="nt" data-t="merc_nota">Os mesmos códigos de mercado e de seleção nas odds e no POST /v1/settle.</p></section>
 <section><h2 data-t="est">Estatísticas</h2><p data-t="en">Sem estatísticas.</p></section>
 <section><h2 data-t="liq">Liquidação de apostas</h2><p data-t="lq">Sim, em vencedor e colocado: o POST /v1/settle responde ganhou (com dead_heat_factor), perdeu, anulada ou pendente.</p></section>

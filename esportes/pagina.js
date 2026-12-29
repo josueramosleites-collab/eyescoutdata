@@ -4,10 +4,12 @@
 const C = {
   en: { Entrar: 'Sign in', cobre: 'What you get', mercados: 'Markets', merc_nota: 'The same market and selection codes in the odds and in POST /v1/settle.', cod: 'Code', sel: 'Selections', desc: 'What it is',
     est: 'Statistics', liq: 'Bet settlement', ex: 'Example', ex_nota: 'Your key goes in the Authorization header. The full reference is at api.eyescoutdata.com/docs.', outros: 'Other sports', esps: 'Sports',
-    cta: 'Choose your sports.', ctap: 'US$ 150 per month per sport or league. US$ 450 per month with every sport and the radars.', ver: 'See prices', comecar: 'How to start', dir: 'All rights reserved.', relogio: 'Clock' },
+    cta: 'Choose your sports.', ctap: 'US$ 150 per month per sport or league. US$ 450 per month with every sport and the radars.', ver: 'See prices', comecar: 'How to start', dir: 'All rights reserved.',
+    merc_odds: 'The market and selection codes of the odds. Not settled: POST /v1/settle refuses bets on this sport.', sr: 'runner id' },
   es: { Entrar: 'Entrar', cobre: 'Qué recibes', mercados: 'Mercados', merc_nota: 'Los mismos códigos de mercado y selección en las cuotas y en POST /v1/settle.', cod: 'Código', sel: 'Selecciones', desc: 'Qué es',
     est: 'Estadísticas', liq: 'Liquidación de apuestas', ex: 'Ejemplo', ex_nota: 'Tu clave va en el encabezado Authorization. La referencia completa está en api.eyescoutdata.com/docs.', outros: 'Otros deportes', esps: 'Deportes',
-    cta: 'Elige tus deportes.', ctap: 'US$ 150 al mes por deporte o liga. US$ 450 al mes con todos los deportes y los radares.', ver: 'Ver precios', comecar: 'Cómo empezar', dir: 'Todos los derechos reservados.', relogio: 'Reloj' },
+    cta: 'Elige tus deportes.', ctap: 'US$ 150 al mes por deporte o liga. US$ 450 al mes con todos los deportes y los radares.', ver: 'Ver precios', comecar: 'Cómo empezar', dir: 'Todos los derechos reservados.',
+    merc_odds: 'Los códigos de mercado y selección de las cuotas. Sin liquidación: POST /v1/settle rechaza las apuestas de este deporte.', sr: 'id del corredor' },
 };
 const SIM = { en: 'Yes: POST /v1/settle answers won, lost, void, half won, half lost or pending.', es: 'Sí: POST /v1/settle responde ganada, perdida, anulada, medio ganada, medio perdida o pendiente.' };
 const NAO = { en: 'Not settled: data and odds only.', es: 'Sin liquidación: solo datos y cuotas.' };
@@ -50,10 +52,10 @@ const P = {
   'futebol-americano': {
     en: { h1: 'American football (NFL, college) in the EyeScout Data API', sub: 'Fixtures up to 7 days ahead, live score, quarter and clock, points per quarter, the live play situation, team statistics, pre-match and live odds and bet settlement.',
       b1: 'Quarter and time left (Q2 8:21, HT, OT 3:10).', b2: 'Points per quarter.', b3: 'Live play situation: possession, down, distance, ball position and red zone.', b4: 'Pre-match and live odds.',
-      m1: 'Winner, overtime included; a tie returns the stake (void)', m2: 'Point spread, as seen from the chosen side (home -3.5 = away +3.5)', m3: 'Total points (e.g. line 44.5)', en: 'Per team, for the whole game.', lq: SIM.en },
+      m1: 'Winner, overtime included; a tie returns the stake (void)', m2: 'Point spread, as seen from the chosen side (home -3.5 = away +3.5)', m3: 'Total points (e.g. line 44.5)', en: 'Per team; possession in seconds.', lq: SIM.en },
     es: { h1: 'Fútbol americano (NFL, universitario) en la API EyeScout Data', sub: 'Partidos hasta 7 días antes, marcador, cuarto y reloj en vivo, puntos por cuarto, la situación de la jugada en vivo, estadísticas del equipo, cuotas prepartido y en vivo y liquidación de apuestas.',
       b1: 'Cuarto y tiempo restante (Q2 8:21, HT, OT 3:10).', b2: 'Puntos por cuarto.', b3: 'Situación de la jugada en vivo: posesión, down, distancia, posición del balón y zona roja.', b4: 'Cuotas prepartido y en vivo.',
-      m1: 'Ganador, prórroga incluida; un empate devuelve la apuesta (anulada)', m2: 'Hándicap de puntos, visto desde el lado elegido (home -3.5 = away +3.5)', m3: 'Total de puntos (ej.: línea 44.5)', en: 'Por equipo, del partido entero.', lq: SIM.es } },
+      m1: 'Ganador, prórroga incluida; un empate devuelve la apuesta (anulada)', m2: 'Hándicap de puntos, visto desde el lado elegido (home -3.5 = away +3.5)', m3: 'Total de puntos (ej.: línea 44.5)', en: 'Por equipo; posesión en segundos.', lq: SIM.es } },
   tenis: {
     en: { h1: 'Tennis (ATP, WTA) in the EyeScout Data API', sub: 'Fixtures up to 7 days ahead, live score in sets, games per set, match statistics, pre-match and live odds, how the match ended and bet settlement.',
       b1: 'Live set and games (S2 4-3).', b2: 'Games per set.', b3: 'How the match ended: finished, retired or walkover.', b4: 'Pre-match and live odds.',
@@ -123,6 +125,7 @@ const P = {
       p2t: 'Get your key', p2: 'Sign in at eyescoutdata.com with the e-mail of the purchase: your project and your API key are in your account.',
       p3t: 'Make the first request', p3: 'Send the key in the Authorization header (Bearer) or in x-api-key.',
       p4t: 'Seal the key to your server', p4: 'Call POST /v1/account/ips once, from your server: that unlocks the limits of your plan. Until then the key runs in limited mode.',
+      p4b: 'Swap the example address for the public IP of your server. The seal is done once only: calling again answers 409 ips_already_sealed, and changes go through support.',
       p5t: 'Go live or connect an AI agent', p5: 'For live changes, open one WebSocket at wss://api.eyescoutdata.com/live. For Claude, Cursor, VS Code and other MCP clients, add the MCP server:',
       guias: 'Guides', g1: 'API reference', g2: 'Full guide for LLMs and AI agents', g3: 'OpenAPI file' },
     es: { h1: 'Cómo empezar con la API EyeScout Data', sub: 'De la compra a la primera respuesta en pocos minutos, con REST, el envío en vivo o un agente de IA.',
@@ -130,6 +133,7 @@ const P = {
       p2t: 'Obtén tu clave', p2: 'Entra en eyescoutdata.com con el correo de la compra: tu proyecto y tu clave de la API están en tu cuenta.',
       p3t: 'Haz el primer pedido', p3: 'Manda la clave en el encabezado Authorization (Bearer) o en x-api-key.',
       p4t: 'Sella la clave a tu servidor', p4: 'Llama a POST /v1/account/ips una vez, desde tu servidor: eso libera los límites de tu plan. Hasta entonces la clave funciona en modo limitado.',
+      p4b: 'Cambia la dirección del ejemplo por la IP pública de tu servidor. El sellado se hace una sola vez: llamar de nuevo responde 409 ips_already_sealed, y los cambios van por soporte.',
       p5t: 'Pasa a vivo o conecta un agente de IA', p5: 'Para los cambios en vivo, abre un WebSocket en wss://api.eyescoutdata.com/live. Para Claude, Cursor, VS Code y otros clientes MCP, agrega el servidor MCP:',
       guias: 'Guías', g1: 'Referencia de la API', g2: 'Guía completa para LLMs y agentes de IA', g3: 'Archivo OpenAPI' } },
 };
