@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eSports na API EyeScout Data</title>
+<meta name="description" content="eSports na API EyeScout Data: partidas de todos os jogos, mapas e placar de cada mapa ao vivo, odds de vencedor e liquidação.">
+<link rel="canonical" href="https://eyescoutdata.com/esportes/esports/">
+<link rel="alternate" type="text/plain" href="https://api.eyescoutdata.com/llms-full.txt" title="Guia para IAs">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../pagina.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"eSports na API EyeScout Data","url":"https://eyescoutdata.com/esportes/esports/","inLanguage":"pt-BR","isPartOf":{"@id":"https://eyescoutdata.com/#site"},"about":{"@id":"https://eyescoutdata.com/#api"}}</script>
+</head><body data-p="esports">
+<header><div class="w"><a class="m" href="../../"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#34d9c3" stroke-width="9"/><circle cx="50" cy="50" r="16" fill="#34d9c3"/></svg>EYESCOUTDATA</a>
+<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b" href="../../#entrar" data-t="Entrar">Entrar</a></div></header>
+<div class="he"><div class="w"><h1 data-t="h1">eSports na API EyeScout Data</h1><p data-t="sub">Partidas até 7 dias à frente em todos os jogos, mapas ao vivo e o placar de cada mapa, odds pré-jogo de vencedor, como a partida terminou e liquidação de apostas.</p></div></div>
+<main><div class="w">
+<section><h2 data-t="cobre">O que vem</h2><ul class="li">
+<li data-t="b1">Mapa ao vivo (M2) e mapas vencidos.</li><li data-t="b2">O placar de cada mapa.</li><li data-t="b3">Odds pré-jogo de vencedor.</li><li data-t="b4">Como a partida terminou: encerrada, abandono ou decidida fora do jogo (awarded). As ligas simuladas ficam de fora.</li>
+</ul></section>
+<section><h2 data-t="mercados">Mercados</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Código</th><th data-t="sel">Seleções</th><th data-t="desc">O que é</th></tr></thead><tbody>
+<tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Vencedor da partida (por mapas)</td></tr>
+</tbody></table></div><p class="nt" data-t="merc_nota">Os mesmos códigos de mercado e de seleção nas odds e no POST /v1/settle.</p></section>
+<section><h2 data-t="est">Estatísticas</h2><p data-t="en">Ainda sem estatísticas do jogo.</p></section>
+<section><h2 data-t="liq">Liquidação de apostas</h2><p data-t="lq">Sim: o POST /v1/settle responde ganhou, perdeu, anulada, meio ganho, meia perda ou pendente.</p></section>
+<section><h2 data-t="ex">Exemplo</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \
+  "https://api.eyescoutdata.com/v1/events?sport=esports"</code></pre><p class="nt" data-t="ex_nota">A sua chave vai no cabeçalho Authorization. A referência completa está em api.eyescoutdata.com/docs.</p></section>
+<section><h2 data-t="outros">Outros esportes</h2><nav class="ou" aria-label="Esportes"><a href="../futebol/">Futebol</a><a href="../basquete/">Basquete</a><a href="../hoquei/">Hóquei no gelo</a><a href="../beisebol/">Beisebol</a><a href="../futebol-americano/">Futebol americano</a><a href="../tenis/">Tênis</a><a href="../mma/">MMA</a><a href="../futsal/">Futsal</a><a href="../volei/">Vôlei</a><a href="../handebol/">Handebol</a><a href="../dardos/">Dardos</a><a href="../criquete/">Críquete</a><a href="../cavalos/">Corrida de cavalos</a></nav></section>
+<div class="cta"><div><h2 data-t="cta">Escolha os seus esportes.</h2><p data-t="ctap">US$ 150 por mês por esporte ou liga. US$ 450 por mês com todos os esportes e os radares.</p></div><div class="bt"><a class="b" href="../../#comprar" data-t="ver">Ver preços</a><a class="b" href="../../comecar/" data-t="comecar">Como começar</a></div></div>
+</div></main>
+<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">Todos os direitos reservados.</span></small></div></footer>
+<script src="../pagina.js" defer></script>
+</body></html>

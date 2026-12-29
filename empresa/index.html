@@ -114,9 +114,8 @@
   .foot .brand { font-size: 13px; }
 
   [data-lang] { display: none; }
-  html[data-active="en"] [data-lang="en"] { display: revert; }
-  html[data-active="pt"] [data-lang="pt"] { display: revert; }
-  html[data-active="en"] span[data-lang="en"], html[data-active="pt"] span[data-lang="pt"] { display: inline; }
+  html:not([data-active]) [data-lang="en"], html[data-active="en"] [data-lang="en"], html[data-active="pt"] [data-lang="pt"], html[data-active="es"] [data-lang="es"], html[data-active="zh"] [data-lang="zh"] { display: revert; }
+  html:not([data-active]) span[data-lang="en"], html[data-active="en"] span[data-lang="en"], html[data-active="pt"] span[data-lang="pt"], html[data-active="es"] span[data-lang="es"], html[data-active="zh"] span[data-lang="zh"] { display: inline; }
 </style>
 </head>
 <body>
@@ -127,6 +126,8 @@
     <div class="lang-toggle">
       <button id="btn-en" onclick="setLang('en')">EN</button>
       <button id="btn-pt" onclick="setLang('pt')">PT</button>
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+      <button id="btn-zh" onclick="setLang('zh')" lang="zh-Hans">中文</button>
     </div>
   </div>
 </header>
@@ -135,17 +136,23 @@
   <div class="wrap">
     <span class="kicker" data-lang="en">Technology Holding</span>
     <span class="kicker" data-lang="pt">Holding de Tecnologia</span>
+    <span class="kicker" data-lang="es">Holding tecnológico</span>
+    <span class="kicker" data-lang="zh">科技控股公司</span>
 
     <h1 data-lang="en">Software, games and <span class="grad">artificial intelligence</span> — built under one roof.</h1>
     <h1 data-lang="pt">Software, jogos e <span class="grad">inteligência artificial</span> — construídos sob o mesmo teto.</h1>
+    <h1 data-lang="es">Software, juegos e <span class="grad">inteligencia artificial</span>, bajo un mismo techo.</h1>
+    <h1 data-lang="zh">软件、游戏和<span class="grad">人工智能</span>，汇聚于同一家公司。</h1>
 
     <p data-lang="en">Eyescoutdata is a technology holding company. We design, build and operate software products — from games and interactive entertainment to AI systems, automation and security — through a portfolio of companies and products.</p>
     <p data-lang="pt">A Eyescoutdata é uma holding de tecnologia. Projetamos, construímos e operamos produtos de software — de jogos e entretenimento interativo a sistemas de IA, automação e segurança — por meio de um portfólio de empresas e produtos.</p>
+    <p data-lang="es">Eyescoutdata es un holding tecnológico. Diseñamos, construimos y operamos productos de software, desde juegos y entretenimiento interactivo hasta sistemas de IA, automatización y seguridad, a través de una cartera de empresas y productos.</p>
+    <p data-lang="zh">Eyescoutdata 是一家科技控股公司。我们通过旗下的公司和产品组合，设计、开发并运营各类软件产品，涵盖游戏和互动娱乐、AI 系统、自动化和安全。</p>
 
     <div class="stat">
-      <div><b>130+</b><span data-lang="en">countries reached</span><span data-lang="pt">países alcançados</span></div>
-      <div><b>5+</b><span data-lang="en">active products</span><span data-lang="pt">produtos ativos</span></div>
-      <div><b>1</b><span data-lang="en">holding, many companies</span><span data-lang="pt">holding, várias empresas</span></div>
+      <div><b>130+</b><span data-lang="en">countries reached</span><span data-lang="pt">países alcançados</span><span data-lang="es">países alcanzados</span><span data-lang="zh">覆盖国家</span></div>
+      <div><b>5+</b><span data-lang="en">active products</span><span data-lang="pt">produtos ativos</span><span data-lang="es">productos activos</span><span data-lang="zh">在运营产品</span></div>
+      <div><b>1</b><span data-lang="en">holding, many companies</span><span data-lang="pt">holding, várias empresas</span><span data-lang="es">holding, varias empresas</span><span data-lang="zh">一家控股，多家公司</span></div>
     </div>
   </div>
 </div>
@@ -154,39 +161,55 @@
   <div class="wrap">
     <h2 data-lang="en">What we do</h2>
     <h2 data-lang="pt">O que fazemos</h2>
+    <h2 data-lang="es">Qué hacemos</h2>
+    <h2 data-lang="zh">我们做什么</h2>
     <p class="lead" data-lang="en">A single holding, multiple fronts. Our teams and companies operate across the full software spectrum:</p>
     <p class="lead" data-lang="pt">Uma única holding, várias frentes. Nossos times e empresas atuam em todo o espectro do software:</p>
+    <p class="lead" data-lang="es">Un solo holding, varios frentes. Nuestros equipos y empresas trabajan en todo el espectro del software:</p>
+    <p class="lead" data-lang="zh">一家控股，多条业务线。我们的团队和公司覆盖软件的各个领域：</p>
 
     <div class="grid">
       <div class="card">
-        <h3><span class="dot"></span><span data-lang="en">Software Development</span><span data-lang="pt">Desenvolvimento de Software</span></h3>
+        <h3><span class="dot"></span><span data-lang="en">Software Development</span><span data-lang="pt">Desenvolvimento de Software</span><span data-lang="es">Desarrollo de software</span><span data-lang="zh">软件开发</span></h3>
         <p data-lang="en">Web platforms, applications and back-end systems built end to end.</p>
         <p data-lang="pt">Plataformas web, aplicativos e sistemas de back-end construídos de ponta a ponta.</p>
+        <p data-lang="es">Plataformas web, aplicaciones y sistemas de back-end, de principio a fin.</p>
+        <p data-lang="zh">端到端打造网络平台、应用程序和后端系统。</p>
       </div>
       <div class="card">
-        <h3><span class="dot"></span><span data-lang="en">Games &amp; Entertainment</span><span data-lang="pt">Jogos &amp; Entretenimento</span></h3>
+        <h3><span class="dot"></span><span data-lang="en">Games &amp; Entertainment</span><span data-lang="pt">Jogos &amp; Entretenimento</span><span data-lang="es">Juegos y entretenimiento</span><span data-lang="zh">游戏与娱乐</span></h3>
         <p data-lang="en">Original game titles and interactive experiences for the gaming sector.</p>
         <p data-lang="pt">Jogos originais e experiências interativas para o setor de games.</p>
+        <p data-lang="es">Juegos originales y experiencias interactivas para el sector de los videojuegos.</p>
+        <p data-lang="zh">面向游戏行业的原创游戏和互动体验。</p>
       </div>
       <div class="card">
-        <h3><span class="dot"></span><span data-lang="en">Artificial Intelligence</span><span data-lang="pt">Inteligência Artificial</span></h3>
+        <h3><span class="dot"></span><span data-lang="en">Artificial Intelligence</span><span data-lang="pt">Inteligência Artificial</span><span data-lang="es">Inteligencia artificial</span><span data-lang="zh">人工智能</span></h3>
         <p data-lang="en">Development and aggregation of AI — agents, automation and applied intelligence inside real products.</p>
         <p data-lang="pt">Desenvolvimento e agregação de IA — agentes, automação e inteligência aplicada dentro de produtos reais.</p>
+        <p data-lang="es">Desarrollo y agregación de IA: agentes, automatización e inteligencia aplicada dentro de productos reales.</p>
+        <p data-lang="zh">AI 的开发与整合：在真实产品中应用智能体、自动化和人工智能。</p>
       </div>
       <div class="card">
-        <h3><span class="dot"></span><span data-lang="en">Automation &amp; Editorial</span><span data-lang="pt">Automação &amp; Redações</span></h3>
+        <h3><span class="dot"></span><span data-lang="en">Automation &amp; Editorial</span><span data-lang="pt">Automação &amp; Redações</span><span data-lang="es">Automatización y redacciones</span><span data-lang="zh">自动化与编辑</span></h3>
         <p data-lang="en">Automation pipelines and tooling for newsrooms and content operations.</p>
         <p data-lang="pt">Pipelines de automação e ferramentas para redações e operações de conteúdo.</p>
+        <p data-lang="es">Flujos de automatización y herramientas para redacciones y operaciones de contenido.</p>
+        <p data-lang="zh">为新闻编辑部和内容运营提供自动化流程和工具。</p>
       </div>
       <div class="card">
-        <h3><span class="dot"></span><span data-lang="en">Security</span><span data-lang="pt">Segurança</span></h3>
+        <h3><span class="dot"></span><span data-lang="en">Security</span><span data-lang="pt">Segurança</span><span data-lang="es">Seguridad</span><span data-lang="zh">安全</span></h3>
         <p data-lang="en">Security-minded engineering across everything we ship.</p>
         <p data-lang="pt">Engenharia com mentalidade de segurança em tudo o que entregamos.</p>
+        <p data-lang="es">Ingeniería con la seguridad en mente en todo lo que entregamos.</p>
+        <p data-lang="zh">我们交付的一切都以安全为先进行设计。</p>
       </div>
       <div class="card">
-        <h3><span class="dot"></span><span data-lang="en">Services for Organizations</span><span data-lang="pt">Serviços para Organizações</span></h3>
+        <h3><span class="dot"></span><span data-lang="en">Services for Organizations</span><span data-lang="pt">Serviços para Organizações</span><span data-lang="es">Servicios para organizaciones</span><span data-lang="zh">企业与机构服务</span></h3>
         <p data-lang="en">Outsourced technology services for companies and organizations.</p>
         <p data-lang="pt">Serviços terceirizados de tecnologia para empresas e organizações.</p>
+        <p data-lang="es">Servicios tecnológicos tercerizados para empresas y organizaciones.</p>
+        <p data-lang="zh">为企业和机构提供外包技术服务。</p>
       </div>
     </div>
   </div>
@@ -196,38 +219,58 @@
   <div class="wrap">
     <h2 data-lang="en">Our products</h2>
     <h2 data-lang="pt">Nossos produtos</h2>
+    <h2 data-lang="es">Nuestros productos</h2>
+    <h2 data-lang="zh">我们的产品</h2>
     <p class="lead" data-lang="en">Some of the products and companies inside the Eyescoutdata portfolio:</p>
     <p class="lead" data-lang="pt">Alguns dos produtos e empresas dentro do portfólio Eyescoutdata:</p>
+    <p class="lead" data-lang="es">Algunos de los productos y empresas de la cartera de Eyescoutdata:</p>
+    <p class="lead" data-lang="zh">Eyescoutdata 旗下的部分产品和公司：</p>
 
     <div class="prod">
       <div class="card">
         <span class="tag" data-lang="en">Artificial Intelligence</span>
         <span class="tag" data-lang="pt">Inteligência Artificial</span>
+        <span class="tag" data-lang="es">Inteligencia artificial</span>
+        <span class="tag" data-lang="zh">人工智能</span>
         <h3>Nuxs</h3>
         <p data-lang="en">AI efficiency infrastructure — making large-scale AI usage cheaper and smarter.</p>
         <p data-lang="pt">Infraestrutura de eficiência de IA — tornando o uso de IA em larga escala mais barato e inteligente.</p>
+        <p data-lang="es">Infraestructura de eficiencia de IA: usar IA a gran escala de forma más barata e inteligente.</p>
+        <p data-lang="zh">AI 效率基础设施：让大规模使用 AI 更省钱、更智能。</p>
       </div>
       <div class="card">
         <span class="tag" data-lang="en">Collaboration · AI Agents</span>
         <span class="tag" data-lang="pt">Colaboração · Agentes de IA</span>
+        <span class="tag" data-lang="es">Colaboración · Agentes de IA</span>
+        <span class="tag" data-lang="zh">协作 · AI 智能体</span>
         <h3>PixelDesk.ai</h3>
         <p data-lang="en">Virtual pixel-art offices where human teams and AI agents work side by side.</p>
         <p data-lang="pt">Escritórios virtuais em pixel-art onde times humanos e agentes de IA trabalham lado a lado.</p>
+        <p data-lang="es">Oficinas virtuales en pixel art donde equipos humanos y agentes de IA trabajan lado a lado.</p>
+        <p data-lang="zh">像素风格的虚拟办公室，人类团队与 AI 智能体在这里并肩工作。</p>
       </div>
       <div class="card">
         <span class="tag" data-lang="en">Game</span>
         <span class="tag" data-lang="pt">Jogo</span>
+        <span class="tag" data-lang="es">Juego</span>
+        <span class="tag" data-lang="zh">游戏</span>
         <h3>Despencando</h3>
         <p data-lang="en">An original game title by our entertainment studio.</p>
         <p data-lang="pt">Um jogo original do nosso estúdio de entretenimento.</p>
+        <p data-lang="es">Un juego original de nuestro estudio de entretenimiento.</p>
+        <p data-lang="zh">我们娱乐工作室出品的原创游戏。</p>
       </div>
     </div>
 
     <div class="services">
       <h3 data-lang="en">Beyond our own products</h3>
       <h3 data-lang="pt">Além dos nossos produtos</h3>
+      <h3 data-lang="es">Más allá de nuestros productos</h3>
+      <h3 data-lang="zh">自有产品之外</h3>
       <p data-lang="en">Eyescoutdata also delivers outsourced software development, AI integration and technology services for organizations and companies worldwide.</p>
       <p data-lang="pt">A Eyescoutdata também entrega desenvolvimento de software terceirizado, integração de IA e serviços de tecnologia para organizações e empresas no mundo todo.</p>
+      <p data-lang="es">Eyescoutdata también ofrece desarrollo de software tercerizado, integración de IA y servicios tecnológicos para organizaciones y empresas de todo el mundo.</p>
+      <p data-lang="zh">Eyescoutdata 还为全球的企业和机构提供外包软件开发、AI 集成和技术服务。</p>
     </div>
   </div>
 </section>
@@ -238,11 +281,13 @@
     <div>
       <span data-lang="en">© 2026 Eyescoudata LTDA. All rights reserved.</span>
       <span data-lang="pt">© 2026 Eyescoudata LTDA. Todos os direitos reservados.</span>
+      <span data-lang="es">© 2026 Eyescoudata LTDA. Todos los derechos reservados.</span>
+      <span data-lang="zh">© 2026 Eyescoudata LTDA. 版权所有。</span>
       <div class="legal">
         EYESCOUDATA LTDA · CNPJ 47.405.876/0001-81<br>
         Rua Rui Barbosa, 274 · Charqueadas/RS · CEP 96745-000 · Brasil<br>
         <a href="https://wa.me/5551994153779" target="_blank" rel="noopener">WhatsApp</a> ·
-        <a href="/privacidade.html"><span data-lang="en">Privacy Policy</span><span data-lang="pt">Política de Privacidade</span></a>
+        <a href="/privacidade.html"><span data-lang="en">Privacy Policy</span><span data-lang="pt">Política de Privacidade</span><span data-lang="es">Política de privacidad</span><span data-lang="zh">隐私政策</span></a>
       </div>
     </div>
   </div>
@@ -251,16 +296,17 @@
 <script>
   function setLang(l) {
     document.documentElement.setAttribute('data-active', l);
-    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
-    document.getElementById('btn-en').classList.toggle('on', l === 'en');
-    document.getElementById('btn-pt').classList.toggle('on', l === 'pt');
-    try { localStorage.setItem('esd-lang', l); } catch (e) {}
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : l === 'zh' ? 'zh-Hans' : l;
+    ['en', 'pt', 'es', 'zh'].forEach(function (x) { document.getElementById('btn-' + x).classList.toggle('on', l === x); });
+    try { localStorage.setItem('esd.l', JSON.stringify(l)); } catch (e) {}
   }
   (function () {
-    var saved = null;
-    try { saved = localStorage.getItem('esd-lang'); } catch (e) {}
-    var nav = (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
-    setLang(saved === 'pt' || saved === 'en' ? saved : nav);
+    // a mesma escolha do resto do site (esd.l); sem escolha, a língua do navegador; o resto, inglês
+    var ok = ['en', 'pt', 'es', 'zh'], saved = null;
+    try { saved = JSON.parse(localStorage.getItem('esd.l')); } catch (e) {}
+    if (ok.indexOf(saved) < 0) { try { saved = localStorage.getItem('esd-lang'); } catch (e) {} }
+    var n = (navigator.language || 'en').toLowerCase(), nav = n.indexOf('pt') === 0 ? 'pt' : n.indexOf('es') === 0 ? 'es' : n.indexOf('zh') === 0 ? 'zh' : 'en';
+    setLang(ok.indexOf(saved) >= 0 ? saved : nav);
   })();
 </script>
 

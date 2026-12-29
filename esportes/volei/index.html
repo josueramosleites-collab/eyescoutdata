@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vôlei na API EyeScout Data</title>
-<meta name="description" content="Vôlei na API EyeScout Data: jogos de todas as ligas, sets e pontos por set ao vivo, odds pré-jogo e liquidação.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volleyball in the EyeScout Data API</title>
+<meta name="description" content="Fixtures up to 7 days ahead in every league, live sets and points per set, pre-match odds, how the match ended and bet settlement.">
 <link rel="canonical" href="https://eyescoutdata.com/esportes/volei/">
-<link rel="alternate" type="text/plain" href="https://api.eyescoutdata.com/llms-full.txt" title="Guia para IAs">
+<link rel="alternate" type="text/plain" href="https://api.eyescoutdata.com/llms-full.txt" title="Guide for AIs">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../pagina.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vôlei na API EyeScout Data","url":"https://eyescoutdata.com/esportes/volei/","inLanguage":"pt-BR","isPartOf":{"@id":"https://eyescoutdata.com/#site"},"about":{"@id":"https://eyescoutdata.com/#api"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Volleyball in the EyeScout Data API","url":"https://eyescoutdata.com/esportes/volei/","inLanguage":"en","isPartOf":{"@id":"https://eyescoutdata.com/#site"},"about":{"@id":"https://eyescoutdata.com/#api"}}</script>
 </head><body data-p="volei">
 <header><div class="w"><a class="m" href="../../"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#34d9c3" stroke-width="9"/><circle cx="50" cy="50" r="16" fill="#34d9c3"/></svg>EYESCOUTDATA</a>
-<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b" href="../../#entrar" data-t="Entrar">Entrar</a></div></header>
-<div class="he"><div class="w"><h1 data-t="h1">Vôlei na API EyeScout Data</h1><p data-t="sub">Jogos até 7 dias à frente em todas as ligas, sets e pontos por set ao vivo, odds pré-jogo, como o jogo terminou e liquidação de apostas.</p></div></div>
+<select id="lang" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option><option value="zh" lang="zh-Hans">中文</option></select><a class="b" href="../../#entrar" data-t="Entrar">Sign in</a></div></header>
+<div class="he"><div class="w"><h1 data-t="h1">Volleyball in the EyeScout Data API</h1><p data-t="sub">Fixtures up to 7 days ahead in every league, live sets and points per set, pre-match odds, how the match ended and bet settlement.</p></div></div>
 <main><div class="w">
-<section><h2 data-t="cobre">O que vem</h2><ul class="li">
-<li data-t="b1">Set ao vivo (S3) e sets vencidos.</li><li data-t="b2">Pontos por set.</li><li data-t="b3">Odds pré-jogo.</li><li data-t="b4">Como o jogo terminou: encerrado, abandono ou decidido fora de quadra (awarded). As ligas simuladas e virtuais ficam de fora.</li>
+<section><h2 data-t="cobre">What you get</h2><ul class="li">
+<li data-t="b1">Live set (S3) and sets won.</li><li data-t="b2">Points per set.</li><li data-t="b3">Pre-match odds.</li><li data-t="b4">How the match ended: finished, retired or awarded. Simulated and virtual leagues are left out.</li>
 </ul></section>
-<section><h2 data-t="mercados">Mercados</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Código</th><th data-t="sel">Seleções</th><th data-t="desc">O que é</th></tr></thead><tbody>
-<tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Vencedor da partida (por sets)</td></tr><tr><td><code>total_points</code></td><td><code>over | under</code></td><td data-t="m2">Total de pontos de todos os sets jogados (ex.: linha 182.5)</td></tr>
-</tbody></table></div><p class="nt" data-t="merc_nota">Os mesmos códigos de mercado e de seleção nas odds e no POST /v1/settle.</p></section>
-<section><h2 data-t="est">Estatísticas</h2><p data-t="en">Ainda sem estatísticas do jogo.</p></section>
-<section><h2 data-t="liq">Liquidação de apostas</h2><p data-t="lq">Sim: o POST /v1/settle responde ganhou, perdeu, anulada, meio ganho, meia perda ou pendente.</p></section>
-<section><h2 data-t="ex">Exemplo</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \
-  "https://api.eyescoutdata.com/v1/events?sport=volleyball"</code></pre><p class="nt" data-t="ex_nota">A sua chave vai no cabeçalho Authorization. A referência completa está em api.eyescoutdata.com/docs.</p></section>
-<section><h2 data-t="outros">Outros esportes</h2><nav class="ou" aria-label="Esportes"><a href="../futebol/">Futebol</a><a href="../basquete/">Basquete</a><a href="../hoquei/">Hóquei no gelo</a><a href="../beisebol/">Beisebol</a><a href="../futebol-americano/">Futebol americano</a><a href="../tenis/">Tênis</a><a href="../mma/">MMA</a><a href="../futsal/">Futsal</a><a href="../handebol/">Handebol</a><a href="../esports/">eSports</a><a href="../dardos/">Dardos</a><a href="../criquete/">Críquete</a><a href="../cavalos/">Corrida de cavalos</a></nav></section>
-<div class="cta"><div><h2 data-t="cta">Escolha os seus esportes.</h2><p data-t="ctap">US$ 150 por mês por esporte ou liga. US$ 450 por mês com todos os esportes e os radares.</p></div><div class="bt"><a class="b" href="../../#comprar" data-t="ver">Ver preços</a><a class="b" href="../../comecar/" data-t="comecar">Como começar</a></div></div>
+<section><h2 data-t="mercados">Markets</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Code</th><th data-t="sel">Selections</th><th data-t="desc">What it is</th></tr></thead><tbody>
+<tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Match winner (by sets)</td></tr><tr><td><code>total_points</code></td><td><code>over | under</code></td><td data-t="m2">Total points of all sets played (e.g. line 182.5)</td></tr>
+</tbody></table></div><p class="nt" data-t="merc_nota">The same market and selection codes in the odds and in POST /v1/settle.</p></section>
+<section><h2 data-t="est">Statistics</h2><p data-t="en">No match statistics yet.</p></section>
+<section><h2 data-t="liq">Bet settlement</h2><p data-t="lq">Yes: POST /v1/settle answers won, lost, void, half won, half lost or pending.</p></section>
+<section><h2 data-t="ex">Example</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \
+  "https://api.eyescoutdata.com/v1/events?sport=volleyball"</code></pre><p class="nt" data-t="ex_nota">Your key goes in the Authorization header. The full reference is at api.eyescoutdata.com/docs.</p></section>
+<section><h2 data-t="outros">Other sports</h2><nav class="ou" aria-label="Sports" data-ta="esps"><a href="../futebol/" data-t="n_futebol">Football</a><a href="../basquete/" data-t="n_basquete">Basketball</a><a href="../hoquei/" data-t="n_hoquei">Ice hockey</a><a href="../beisebol/" data-t="n_beisebol">Baseball</a><a href="../futebol-americano/" data-t="n_futebol-americano">Futebol americano</a><a href="../tenis/" data-t="n_tenis">Tennis</a><a href="../mma/" data-t="n_mma">MMA</a><a href="../futsal/" data-t="n_futsal">Futsal</a><a href="../handebol/" data-t="n_handebol">Handball</a><a href="../esports/" data-t="n_esports">eSports</a><a href="../dardos/" data-t="n_dardos">Darts</a><a href="../criquete/" data-t="n_criquete">Cricket</a><a href="../cavalos/" data-t="n_cavalos">Horse racing</a></nav></section>
+<div class="cta"><div><h2 data-t="cta">Choose your sports.</h2><p data-t="ctap">US$ 150 per month per sport or league. US$ 450 per month with every sport and the radars.</p></div><div class="bt"><a class="b" href="../../#comprar" data-t="ver">See prices</a><a class="b" href="../../comecar/" data-t="comecar">How to start</a></div></div>
 </div></main>
-<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">Todos os direitos reservados.</span></small></div></footer>
+<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">All rights reserved.</span></small></div></footer>
 <script src="../pagina.js" defer></script>
 </body></html>

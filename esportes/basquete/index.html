@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Basquete (NBA) na API EyeScout Data</title>
-<meta name="description" content="Basquete (NBA) na API EyeScout Data: placar, quarto e relógio ao vivo, pontos por quarto, estatísticas, odds de jogo, tempos e quartos, seções e liquidação.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basketball (NBA) in the EyeScout Data API</title>
+<meta name="description" content="Fixtures up to 7 days ahead, live score, quarter and clock, points per quarter, statistics, pre-match and live odds, game sections and bet settlement.">
 <link rel="canonical" href="https://eyescoutdata.com/esportes/basquete/">
-<link rel="alternate" type="text/plain" href="https://api.eyescoutdata.com/llms-full.txt" title="Guia para IAs">
+<link rel="alternate" type="text/plain" href="https://api.eyescoutdata.com/llms-full.txt" title="Guide for AIs">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../pagina.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Basquete (NBA) na API EyeScout Data","url":"https://eyescoutdata.com/esportes/basquete/","inLanguage":"pt-BR","isPartOf":{"@id":"https://eyescoutdata.com/#site"},"about":{"@id":"https://eyescoutdata.com/#api"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Basketball (NBA) in the EyeScout Data API","url":"https://eyescoutdata.com/esportes/basquete/","inLanguage":"en","isPartOf":{"@id":"https://eyescoutdata.com/#site"},"about":{"@id":"https://eyescoutdata.com/#api"}}</script>
 </head><body data-p="basquete">
 <header><div class="w"><a class="m" href="../../"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#34d9c3" stroke-width="9"/><circle cx="50" cy="50" r="16" fill="#34d9c3"/></svg>EYESCOUTDATA</a>
-<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b" href="../../#entrar" data-t="Entrar">Entrar</a></div></header>
-<div class="he"><div class="w"><h1 data-t="h1">Basquete (NBA) na API EyeScout Data</h1><p data-t="sub">Jogos até 7 dias à frente, placar, quarto e relógio ao vivo, pontos por quarto, estatísticas, odds pré-jogo e ao vivo, seções do jogo e liquidação de apostas.</p></div></div>
+<select id="lang" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option><option value="zh" lang="zh-Hans">中文</option></select><a class="b" href="../../#entrar" data-t="Entrar">Sign in</a></div></header>
+<div class="he"><div class="w"><h1 data-t="h1">Basketball (NBA) in the EyeScout Data API</h1><p data-t="sub">Fixtures up to 7 days ahead, live score, quarter and clock, points per quarter, statistics, pre-match and live odds, game sections and bet settlement.</p></div></div>
 <main><div class="w">
-<section><h2 data-t="cobre">O que vem</h2><ul class="li">
-<li data-t="b1">Placar, quarto e tempo restante ao vivo (Q3 7:11, OT1 2:05).</li><li data-t="b2">Pontos por quarto ao vivo; os quartos finais na seção periods.</li><li data-t="b3">Estatísticas: arremessos de 2 e de 3, lances livres, faltas e pedidos de tempo.</li><li data-t="b4">Odds pré-jogo e ao vivo do jogo, de cada tempo e de cada quarto.</li><li data-t="b5">Seções do jogo: times, previsões, quartos, estatísticas do time, jogadores, desfalques, análise, escalações, classificação, cronologia, palpite e props.</li>
+<section><h2 data-t="cobre">What you get</h2><ul class="li">
+<li data-t="b1">Live score, quarter and time left (Q3 7:11, OT1 2:05).</li><li data-t="b2">Points per quarter while live; the final quarters in the periods section.</li><li data-t="b3">Statistics: 2- and 3-point field goals, free throws, fouls and timeouts.</li><li data-t="b4">Pre-match and live odds for the game, each half and each quarter.</li><li data-t="b5">Game sections: teams, predictions, periods, team box, players, injuries, analysis, lineups, standings, timeline, pick and props.</li>
 </ul></section>
-<section><h2 data-t="mercados">Mercados</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Código</th><th data-t="sel">Seleções</th><th data-t="desc">O que é</th></tr></thead><tbody>
-<tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Vencedor, com a prorrogação</td></tr><tr><td><code>point_spread</code></td><td><code>home | away</code></td><td data-t="m2">Handicap de pontos, com a linha vista do lado escolhido (home -4.5 = away +4.5)</td></tr><tr><td><code>total_points</code></td><td><code>over | under</code></td><td data-t="m3">Total de pontos (ex.: linha 221.5)</td></tr><tr><td><code>…_1h, …_2h, …_q1 … _q4</code></td><td><code>home | away · over | under</code></td><td data-t="m4">Os mesmos três mercados por tempo e por quarto: moneyline_1h, point_spread_2h, total_points_q3…</td></tr>
-</tbody></table></div><p class="nt" data-t="merc_nota">Os mesmos códigos de mercado e de seleção nas odds e no POST /v1/settle.</p></section>
-<section><h2 data-t="est">Estatísticas</h2><p><code>two_pointers, three_pointers, free_throws, free_throw_pct, fouls, timeouts</code></p></section>
-<section><h2 data-t="liq">Liquidação de apostas</h2><p data-t="lq">Sim: o POST /v1/settle responde ganhou, perdeu, anulada, meio ganho, meia perda ou pendente.</p></section>
-<section><h2 data-t="ex">Exemplo</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \
-  "https://api.eyescoutdata.com/v1/events?sport=basketball&amp;status=live"</code></pre><p class="nt" data-t="ex_nota">A sua chave vai no cabeçalho Authorization. A referência completa está em api.eyescoutdata.com/docs.</p></section>
-<section><h2 data-t="outros">Outros esportes</h2><nav class="ou" aria-label="Esportes"><a href="../futebol/">Futebol</a><a href="../hoquei/">Hóquei no gelo</a><a href="../beisebol/">Beisebol</a><a href="../futebol-americano/">Futebol americano</a><a href="../tenis/">Tênis</a><a href="../mma/">MMA</a><a href="../futsal/">Futsal</a><a href="../volei/">Vôlei</a><a href="../handebol/">Handebol</a><a href="../esports/">eSports</a><a href="../dardos/">Dardos</a><a href="../criquete/">Críquete</a><a href="../cavalos/">Corrida de cavalos</a></nav></section>
-<div class="cta"><div><h2 data-t="cta">Escolha os seus esportes.</h2><p data-t="ctap">US$ 150 por mês por esporte ou liga. US$ 450 por mês com todos os esportes e os radares.</p></div><div class="bt"><a class="b" href="../../#comprar" data-t="ver">Ver preços</a><a class="b" href="../../comecar/" data-t="comecar">Como começar</a></div></div>
+<section><h2 data-t="mercados">Markets</h2><div style="overflow-x:auto"><table><thead><tr><th data-t="cod">Code</th><th data-t="sel">Selections</th><th data-t="desc">What it is</th></tr></thead><tbody>
+<tr><td><code>moneyline</code></td><td><code>home | away</code></td><td data-t="m1">Winner, overtime included</td></tr><tr><td><code>point_spread</code></td><td><code>home | away</code></td><td data-t="m2">Point spread, line as seen from the chosen side (home -4.5 = away +4.5)</td></tr><tr><td><code>total_points</code></td><td><code>over | under</code></td><td data-t="m3">Total points (e.g. line 221.5)</td></tr><tr><td><code>…_1h, …_2h, …_q1 … _q4</code></td><td><code>home | away · over | under</code></td><td data-t="m4">The same three markets per half and per quarter: moneyline_1h, point_spread_2h, total_points_q3…</td></tr>
+</tbody></table></div><p class="nt" data-t="merc_nota">The same market and selection codes in the odds and in POST /v1/settle.</p></section>
+<section><h2 data-t="est">Statistics</h2><p><code>two_pointers, three_pointers, free_throws, free_throw_pct, fouls, timeouts</code></p></section>
+<section><h2 data-t="liq">Bet settlement</h2><p data-t="lq">Yes: POST /v1/settle answers won, lost, void, half won, half lost or pending.</p></section>
+<section><h2 data-t="ex">Example</h2><pre><code>curl -H "Authorization: Bearer $EYESCOUT_KEY" \
+  "https://api.eyescoutdata.com/v1/events?sport=basketball&amp;status=live"</code></pre><p class="nt" data-t="ex_nota">Your key goes in the Authorization header. The full reference is at api.eyescoutdata.com/docs.</p></section>
+<section><h2 data-t="outros">Other sports</h2><nav class="ou" aria-label="Sports" data-ta="esps"><a href="../futebol/" data-t="n_futebol">Football</a><a href="../hoquei/" data-t="n_hoquei">Ice hockey</a><a href="../beisebol/" data-t="n_beisebol">Baseball</a><a href="../futebol-americano/" data-t="n_futebol-americano">Futebol americano</a><a href="../tenis/" data-t="n_tenis">Tennis</a><a href="../mma/" data-t="n_mma">MMA</a><a href="../futsal/" data-t="n_futsal">Futsal</a><a href="../volei/" data-t="n_volei">Volleyball</a><a href="../handebol/" data-t="n_handebol">Handball</a><a href="../esports/" data-t="n_esports">eSports</a><a href="../dardos/" data-t="n_dardos">Darts</a><a href="../criquete/" data-t="n_criquete">Cricket</a><a href="../cavalos/" data-t="n_cavalos">Horse racing</a></nav></section>
+<div class="cta"><div><h2 data-t="cta">Choose your sports.</h2><p data-t="ctap">US$ 150 per month per sport or league. US$ 450 per month with every sport and the radars.</p></div><div class="bt"><a class="b" href="../../#comprar" data-t="ver">See prices</a><a class="b" href="../../comecar/" data-t="comecar">How to start</a></div></div>
 </div></main>
-<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">Todos os direitos reservados.</span></small></div></footer>
+<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">All rights reserved.</span></small></div></footer>
 <script src="../pagina.js" defer></script>
 </body></html>

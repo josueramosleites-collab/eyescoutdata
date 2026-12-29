@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como começar com a API EyeScout Data</title>
+<meta name="description" content="Da compra à primeira resposta da API EyeScout Data em poucos minutos: a chave, o primeiro pedido, o selo do servidor, o ao vivo e o MCP para agentes de IA.">
+<link rel="canonical" href="https://eyescoutdata.com/comecar/">
+<link rel="alternate" type="text/plain" href="https://api.eyescoutdata.com/llms-full.txt" title="Guia para IAs">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../esportes/pagina.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Como começar com a API EyeScout Data","url":"https://eyescoutdata.com/comecar/","inLanguage":"pt-BR","isPartOf":{"@id":"https://eyescoutdata.com/#site"},"about":{"@id":"https://eyescoutdata.com/#api"},"step":[{"@type":"HowToStep","position":1,"name":"Compre em eyescoutdata.com","url":"https://eyescoutdata.com/#comprar"},{"@type":"HowToStep","position":2,"name":"Pegue a sua chave","text":"Entre em eyescoutdata.com com o e-mail da compra."},{"@type":"HowToStep","position":3,"name":"Faça o primeiro pedido","text":"Mande a chave no cabeçalho Authorization (Bearer)."},{"@type":"HowToStep","position":4,"name":"Sele a chave no seu servidor","text":"POST /v1/account/ips, uma vez, do seu servidor."},{"@type":"HowToStep","position":5,"name":"Vá para o ao vivo ou ligue um agente de IA","text":"WebSocket em wss://api.eyescoutdata.com/live; servidor MCP em https://api.eyescoutdata.com/mcp."}]}</script>
+</head><body data-p="comecar">
+<header><div class="w"><a class="m" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#34d9c3" stroke-width="9"/><circle cx="50" cy="50" r="16" fill="#34d9c3"/></svg>EYESCOUTDATA</a>
+<select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><a class="b" href="../#entrar" data-t="Entrar">Entrar</a></div></header>
+<div class="he"><div class="w"><h1 data-t="h1">Como começar com a API EyeScout Data</h1><p data-t="sub">Da compra à primeira resposta em poucos minutos, com REST, o envio ao vivo ou um agente de IA.</p></div></div>
+<main><div class="w">
+<ol class="li">
+<li><h2 data-t="p1t">Compre em eyescoutdata.com</h2><p data-t="p1">Escolha um esporte ou liga (US$ 150 por mês) ou tudo (US$ 450 por mês), no mensal ou no anual com 20% de desconto. Você paga no cartão, sem reunião.</p></li>
+<li><h2 data-t="p2t">Pegue a sua chave</h2><p data-t="p2">Entre em eyescoutdata.com com o e-mail da compra: o seu projeto e a sua chave da API estão na sua conta.</p></li>
+<li><h2 data-t="p3t">Faça o primeiro pedido</h2><p data-t="p3">Mande a chave no cabeçalho Authorization (Bearer) ou em x-api-key.</p>
+<pre><code>export EYESCOUT_KEY=sua-chave
+curl -H "Authorization: Bearer $EYESCOUT_KEY" \
+  "https://api.eyescoutdata.com/v1/events?status=live&amp;limit=5"</code></pre></li>
+<li><h2 data-t="p4t">Sele a chave no seu servidor</h2><p data-t="p4">Chame o POST /v1/account/ips uma vez, do seu servidor: isso libera os limites do seu plano. Até lá, a chave funciona no modo limitado.</p>
+<pre><code>curl -X POST -H "Authorization: Bearer $EYESCOUT_KEY" -H "Content-Type: application/json" \
+  -d '{"ips":["203.0.113.10"]}' "https://api.eyescoutdata.com/v1/account/ips"</code></pre>
+<p class="nt" data-t="p4b">Troque o endereço do exemplo pelo IP público do seu servidor. O selo é feito uma vez só: chamar de novo responde 409 ips_already_sealed, e a mudança é pelo suporte.</p></li>
+<li><h2 data-t="p5t">Vá para o ao vivo ou ligue um agente de IA</h2><p data-t="p5">Para as mudanças ao vivo, abra um WebSocket em wss://api.eyescoutdata.com/live. Para o Claude, o Cursor, o VS Code e outros clientes MCP, adicione o servidor MCP:</p>
+<pre><code>claude mcp add --transport http eyescoutdata https://api.eyescoutdata.com/mcp \
+  --header "Authorization: Bearer $EYESCOUT_KEY"</code></pre></li>
+</ol>
+<section><h2 data-t="guias">Guias</h2><nav class="ou" aria-label="Guias"><a href="https://api.eyescoutdata.com/docs" data-t="g1">Referência da API</a><a href="https://api.eyescoutdata.com/llms-full.txt" data-t="g2">Guia completo para LLMs e agentes de IA</a><a href="https://api.eyescoutdata.com/openapi.json" data-t="g3">Arquivo OpenAPI</a></nav></section>
+<section><h2 data-t="esps">Esportes</h2><nav class="ou" aria-label="Esportes"><a href="../esportes/futebol/">Futebol</a><a href="../esportes/basquete/">Basquete</a><a href="../esportes/hoquei/">Hóquei no gelo</a><a href="../esportes/beisebol/">Beisebol</a><a href="../esportes/futebol-americano/">Futebol americano</a><a href="../esportes/tenis/">Tênis</a><a href="../esportes/mma/">MMA</a><a href="../esportes/futsal/">Futsal</a><a href="../esportes/volei/">Vôlei</a><a href="../esportes/handebol/">Handebol</a><a href="../esportes/esports/">eSports</a><a href="../esportes/dardos/">Dardos</a><a href="../esportes/criquete/">Críquete</a><a href="../esportes/cavalos/">Corrida de cavalos</a></nav></section>
+<div class="cta"><div><h2 data-t="cta">Escolha os seus esportes.</h2><p data-t="ctap">US$ 150 por mês por esporte ou liga. US$ 450 por mês com todos os esportes e os radares.</p></div><div class="bt"><a class="b" href="../#comprar" data-t="ver">Ver preços</a></div></div>
+</div></main>
+<footer><div class="w"><small>© 2026 Eyescoudata LTDA. <span data-t="dir">Todos os direitos reservados.</span></small></div></footer>
+<script src="../esportes/pagina.js" defer></script>
+</body></html>
