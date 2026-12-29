@@ -12,9 +12,9 @@
 - [Website](https://eyescoutdata.com/): product, prices and checkout, in Portuguese, English and Spanish
 - [Buy](https://eyescoutdata.com/#comprar): checkout by card, in US dollars
 
-## Sports with live data in the API today
+## Sports
 
-Football, basketball (NBA), futsal, handball, volleyball, eSports, darts, cricket and horse racing. The up-to-date list, with what each sport delivers, is in the full guide above.
+The sports with live data are listed by the API itself, from what is switched on at that moment, with what each sport delivers: see the "Sports" section of https://api.eyescoutdata.com/llms.txt (or GET /v1/sports with your key).
 
 ## What the API delivers
 
