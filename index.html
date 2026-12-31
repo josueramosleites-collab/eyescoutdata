@@ -12,6 +12,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
+.vsl .vs{aspect-ratio:16/9;max-width:100%;box-shadow:0 30px 80px rgba(0,0,0,.45)}.vsl .vs video{display:block;height:100%;object-fit:cover}
 :root{color-scheme:light;--t:#34d9c3;--i:#06141f;--g:#4a5b68;--l:#d9e2e6;--f:#eef4f5;--e:#0a7466}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -94,6 +95,7 @@ footer{background:var(--i);color:#fff;padding-block:44px}footer .w{display:flex;
 <div class="he" id="inicio"><div class="w"><div><h1>O jogo ao vivo dentro do seu site.</h1><p>Radar 3D de futebol e NBA com a sua marca, e dados de 25 esportes. Você paga só pelo que escolher.</p><div class="r"><a class="b" href="#comprar">Escolher esportes</a><a class="b o" href="esportes/" data-pg>Ver esportes e ligas</a></div></div>
 <div class="rd"><iframe id="fr" title="Radar ao vivo de demonstração"></iframe><div class="ct"><label>Nome no radar<input type="text" id="nome" maxlength="24" autocomplete="off"></label><div class="co" id="cores" role="group" aria-label="Cor das placas"></div><label class="lg"><span id="lgt">Enviar logo</span><input type="file" id="logo" accept="image/png,image/webp,image/jpeg"></label><small style="grid-column:1/-1;color:#b9cbd4;font-size:14px">Jogo de demonstração, com times inventados.</small></div></div></div></div>
 
+<section id="video" class="es vsl"><div class="w"><div class="tp"><h2>Conheça a EyeScout Data.</h2><p>Dados, radares, API e páginas prontas com a sua marca, em dois minutos.</p></div><div class="vd vs"><video src="img/vsl/vsl-en.mp4" poster="img/vsl/vsl-en.jpg" controls playsinline preload="metadata" aria-label="Vídeo de apresentação da EyeScout Data"></video></div></div></section>
 <section id="radar"><div class="w"><div class="d2"><div><h2>Seu público fica, porque o jogo está ali.</h2><ol class="ps"><li><h3>Cada lance na tela</h3><p>Ataque, chute, escanteio, falta e gol aparecem no campo enquanto o jogo acontece.</p></li><li><h3>Sua marca no estádio</h3><p>Seu nome e sua logo no gramado e nas placas, na cor que você escolher.</p></li><li><h3>Futebol e NBA</h3><p>Na NBA, cestas, tocos, quarto e relógio aparecem numa quadra 3D.</p></li><li><h3>No computador e no celular</h3><p>O radar se ajusta à tela de quem está assistindo.</p></li></ol></div><div><div class="tb" role="tablist" aria-label="Esporte do radar"><button type="button" role="tab" id="rf" aria-selected="true" aria-controls="rdv">Futebol</button><button type="button" role="tab" id="rn" aria-selected="false" aria-controls="rdv" tabindex="-1">NBA</button></div><div class="vd" id="rdv" role="tabpanel" aria-labelledby="rf"><video id="rvv" src="img/radar-web.mp4" poster="img/radar-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Radar de futebol"></video></div></div></div></div></section>
 
 
@@ -119,6 +121,9 @@ footer{background:var(--i);color:#fff;padding-block:44px}footer .w{display:flex;
 <script>
 {
 const D = {
+'Conheça a EyeScout Data.':['Meet EyeScout Data.','Conoce EyeScout Data.'],
+'Dados, radares, API e páginas prontas com a sua marca, em dois minutos.':['Data, radars, API and ready-made pages with your brand, in two minutes.','Datos, radares, API y páginas listas con tu marca, en dos minutos.'],
+'Vídeo de apresentação da EyeScout Data':['EyeScout Data presentation video','Video de presentación de EyeScout Data'],
 'Do jeito que o seu público vai ver.':['Exactly how your audience will see it.','Tal como lo verá tu público.'],
 'Telas reais do Oddsfy, tiradas em 29 de dezembro: NBA ao vivo, props e futebol.':['Real Oddsfy screens, captured on December 29: live NBA, props and football.','Pantallas reales de Oddsfy, capturadas el 29 de diciembre: NBA en vivo, props y fútbol.'],
 'NBA ao vivo, jogada por jogada.':['Live NBA, play by play.','NBA en vivo, jugada a jugada.'],
@@ -433,7 +438,7 @@ $('cores').onclick = (e) => { const b = e.target.closest('button'); if (b) { cor
 $('logo').onchange = (e) => { const a = e.target.files[0]; if (!a) return; const r = new FileReader(); r.onload = () => { logo = r.result; $('lgt').textContent = t('Logo enviada'); manda(); }; r.readAsDataURL(a); };
 const resumo = () => { const tudo = $('pl1').checked, it = tudo ? [t('Todos os esportes'), t('Radar de futebol'), t('Radar da NBA')] : [...document.querySelectorAll('#prods :checked,#nba:checked')].map((c) => t(c.value));
   $('esp').disabled = $('lig').disabled = tudo; const an = $('ano').checked, k = an ? .8 : 1, m = (tudo ? 450 : 150 * it.length) * k; $('p1').textContent = 'US$ ' + 150 * k; $('p2').textContent = 'US$ ' + 450 * k; $('rp').textContent = 'US$ ' + m; $('ra').hidden = !an; $('rv').textContent = 'US$ ' + (m * 12).toLocaleString(L === 'en' ? 'en-US' : 'pt-BR'); $('rt').textContent = t(tudo ? 'Completo' : 'Por esporte ou liga'); $('rl').replaceChildren(...it.map((x) => { const l = document.createElement('li'); l.textContent = x; return l; })); $('rd').hidden = tudo || it.length < 3; document.querySelector('#ped .v').disabled = !it.length; };
-const idioma = () => { document.documentElement.lang = L === 'pt' ? 'pt-BR' : L; $('bt-entrar').textContent = t(conta ? 'Minha conta' : 'Entrar'); $('lang').value = L; for (const [n, s] of nos) n.data = s.startsWith('© 2026') ? '© 2026 Eyescoudata LTDA. ' + t('Todos os direitos reservados.') : t(s); $('rvv').setAttribute('aria-label', t(RV[$('rn').getAttribute('aria-selected') === 'true' ? 'rn' : 'rf'][2])); document.querySelector('#radar [role=tablist]').setAttribute('aria-label', t('Esporte do radar')); if (!tocou) $('nome').value = t('SUA MARCA'); resumo(); abre(); manda(); };
+const idioma = () => { document.documentElement.lang = L === 'pt' ? 'pt-BR' : L; $('bt-entrar').textContent = t(conta ? 'Minha conta' : 'Entrar'); $('lang').value = L; for (const [n, s] of nos) n.data = s.startsWith('© 2026') ? '© 2026 Eyescoudata LTDA. ' + t('Todos os direitos reservados.') : t(s); $('rvv').setAttribute('aria-label', t(RV[$('rn').getAttribute('aria-selected') === 'true' ? 'rn' : 'rf'][2])); document.querySelector('#video video').setAttribute('aria-label', t('Vídeo de apresentação da EyeScout Data')); document.querySelector('#radar [role=tablist]').setAttribute('aria-label', t('Esporte do radar')); if (!tocou) $('nome').value = t('SUA MARCA'); resumo(); abre(); manda(); };
 $('lang').onchange = (e) => { L = e.target.value; ls('esd.l', L); idioma(); desenha(); };
 $('ped').oninput = resumo;
 
